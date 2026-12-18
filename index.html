@@ -329,6 +329,7 @@ section {
     flex: 0 0 260px;
     background: #191919;
     overflow: hidden;
+    position: relative;
 }
 
 .product-card img {
@@ -417,6 +418,70 @@ section {
     text-align: center;
     color: #aaa;
     padding: 30px;
+}
+
+/* NEW: SALE AND DISCOUNT STYLING */
+
+.promo-banner {
+    text-align: center;
+    padding: 40px 15px;
+    background: #080808;
+    border: 1px solid #444;
+    margin-bottom: 35px;
+}
+
+.promo-banner h2 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.promo-banner p {
+    color: #bbb;
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    background: white;
+    color: black;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.best-seller-badge {
+    background: black;
+    color: white;
+    border: 1px solid white;
+}
+
+.old-price {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 13px;
+    display: inline-block;
+    margin-right: 7px;
+}
+
+.sale-price {
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.discount-label {
+    display: inline-block;
+    background: white;
+    color: black;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 7px;
+    margin-bottom: 12px;
 }
 
 /* ABOUT */
@@ -765,6 +830,241 @@ Find your style. Feel confident. Move comfortably.
 Explore our collections. Select your size and order.
 </p>
 
+<!-- NEW: SALE AND DISCOUNTS -->
+
+<div class="promo-banner">
+
+    <h2>SALE & DISCOUNTS</h2>
+
+    <p>Shop your favourite Cillas Apparel pieces at special prices.</p>
+
+    <p>Limited-time offers. Don't miss out!</p>
+
+</div>
+
+<h2 class="section-title">SALE & DISCOUNTS</h2>
+
+<p class="section-description">
+Enjoy special offers on selected products.
+</p>
+
+<div class="slider-container">
+
+<button class="slider-arrow left"
+onclick="document.getElementById('saleSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
+
+<div class="product-slider" id="saleSlider">
+
+    <div class="product-card" data-category="women" data-name="women sculpt gym set sale">
+
+        <span class="product-badge">20% OFF</span>
+
+        <img src="https://images.unsplash.com/photo-1506629905607-d9b297d8d8b9?auto=format&fit=crop&w=700&q=85" alt="Sculpt Gym Set">
+
+        <div class="product-info">
+
+            <h3>Women's Sculpt Gym Set</h3>
+
+            <p>Special promotional price.</p>
+
+            <div>
+                <span class="old-price">UGX 120,000</span>
+                <span class="sale-price" data-ugx="96000">UGX 96,000</span>
+            </div>
+
+            <span class="discount-label">SAVE 20%</span>
+
+            <label class="size-label">Select Size</label>
+
+            <select class="size-select">
+                <option value="">Choose Size</option>
+                <option>S</option><option>M</option><option>L</option>
+                <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+
+            <button class="order-button"
+            onclick="addToBag(this,&quot;Women's Sculpt Gym Set - SALE&quot;,96000,true)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+    <div class="product-card" data-category="men" data-name="mens gym shorts sale">
+
+        <span class="product-badge">15% OFF</span>
+
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85" alt="Men's Gym Shorts">
+
+        <div class="product-info">
+
+            <h3>Men's Gym Shorts</h3>
+
+            <p>Special promotional price.</p>
+
+            <div>
+                <span class="old-price">UGX 50,000</span>
+                <span class="sale-price" data-ugx="42500">UGX 42,500</span>
+            </div>
+
+            <span class="discount-label">SAVE 15%</span>
+
+            <label class="size-label">Select Size</label>
+
+            <select class="size-select">
+                <option value="">Choose Size</option>
+                <option>S</option><option>M</option><option>L</option>
+                <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+
+            <button class="order-button"
+            onclick="addToBag(this,&quot;Men's Gym Shorts - SALE&quot;,42500,true)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+    <div class="product-card" data-category="accessories" data-name="gym training gloves sale">
+
+        <span class="product-badge">20% OFF</span>
+
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85" alt="Gym Training Gloves">
+
+        <div class="product-info">
+
+            <h3>Gym Training Gloves</h3>
+
+            <p>Special promotional price.</p>
+
+            <div>
+                <span class="old-price">UGX 35,000</span>
+                <span class="sale-price" data-ugx="28000">UGX 28,000</span>
+            </div>
+
+            <span class="discount-label">SAVE 20%</span>
+
+            <button class="order-button"
+            onclick="addToBag(this,&quot;Gym Training Gloves - SALE&quot;,28000,false)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<button class="slider-arrow right"
+onclick="document.getElementById('saleSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
+
+</div>
+
+<!-- NEW: BEST SELLERS -->
+
+<h2 class="section-title">BEST SELLERS</h2>
+
+<p class="section-description">
+Discover some of our featured Cillas Apparel pieces.
+</p>
+
+<div class="slider-container">
+
+<button class="slider-arrow left"
+onclick="document.getElementById('bestSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
+
+<div class="product-slider" id="bestSlider">
+
+    <div class="product-card" data-category="women" data-name="women sculpt gym set best seller">
+
+        <span class="product-badge best-seller-badge">BEST SELLER</span>
+
+        <img src="https://images.unsplash.com/photo-1506629905607-d9b297d8d8b9?auto=format&fit=crop&w=700&q=85" alt="Women's Sculpt Gym Set">
+
+        <div class="product-info">
+
+            <h3>Women's Sculpt Gym Set</h3>
+
+            <p>Featured activewear collection.</p>
+
+            <div class="price" data-price="120000">UGX 120,000</div>
+
+            <label class="size-label">Select Size</label>
+
+            <select class="size-select">
+                <option value="">Choose Size</option>
+                <option>S</option><option>M</option><option>L</option>
+                <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+
+            <button class="order-button"
+            onclick="addToBag(this,&quot;Women's Sculpt Gym Set&quot;,120000,true)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+    <div class="product-card" data-category="accessories" data-name="gym essentials bag best seller">
+
+        <span class="product-badge best-seller-badge">BEST SELLER</span>
+
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85" alt="Gym Essentials Bag">
+
+        <div class="product-info">
+
+            <h3>Gym Essentials Bag</h3>
+
+            <p>Featured gym accessory.</p>
+
+            <div class="price" data-price="60000">UGX 60,000</div>
+
+            <button class="order-button"
+            onclick="addToBag(this,'Gym Essentials Bag',60000,false)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+    <div class="product-card" data-category="lounge" data-name="everyday lounge set best seller">
+
+        <span class="product-badge best-seller-badge">BEST SELLER</span>
+
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Everyday Lounge Set">
+
+        <div class="product-info">
+
+            <h3>Everyday Lounge Set</h3>
+
+            <p>Comfort meets everyday fashion.</p>
+
+            <div class="price" data-price="150000">UGX 150,000</div>
+
+            <label class="size-label">Select Size</label>
+
+            <select class="size-select">
+                <option value="">Choose Size</option>
+                <option>S</option><option>M</option><option>L</option>
+                <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+
+            <button class="order-button"
+            onclick="addToBag(this,'Everyday Lounge Set',150000,true)">
+                ADD TO BAG
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<button class="slider-arrow right"
+onclick="document.getElementById('bestSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
+
+</div>
+
+<!-- ORIGINAL PRODUCT FILTERS -->
+
 <div class="filters">
 
     <button class="active" onclick="filterProducts('all',this)">
@@ -827,7 +1127,7 @@ onclick="slideProducts(-1)">‹</button>
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Women's Sculpt Gym Set',120000,true)">
+onclick="addToBag(this,&quot;Women's Sculpt Gym Set&quot;,120000,true)">
 ADD TO BAG
 </button>
 
@@ -855,7 +1155,7 @@ ADD TO BAG
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Women's Gym Leggings',65000,true)">
+onclick="addToBag(this,&quot;Women's Gym Leggings&quot;,65000,true)">
 ADD TO BAG
 </button>
 
@@ -883,7 +1183,7 @@ ADD TO BAG
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Women's Sports Bra',45000,true)">
+onclick="addToBag(this,&quot;Women's Sports Bra&quot;,45000,true)">
 ADD TO BAG
 </button>
 
@@ -913,7 +1213,7 @@ ADD TO BAG
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Men's Training T-Shirt',55000,true)">
+onclick="addToBag(this,&quot;Men's Training T-Shirt&quot;,55000,true)">
 ADD TO BAG
 </button>
 
@@ -941,7 +1241,7 @@ ADD TO BAG
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Men's Gym Shorts',50000,true)">
+onclick="addToBag(this,&quot;Men's Gym Shorts&quot;,50000,true)">
 ADD TO BAG
 </button>
 
@@ -969,7 +1269,7 @@ ADD TO BAG
 </select>
 
 <button class="order-button"
-onclick="addToBag(this,'Men's Compression Wear',85000,true)">
+onclick="addToBag(this,&quot;Men's Compression Wear&quot;,85000,true)">
 ADD TO BAG
 </button>
 
@@ -1568,14 +1868,14 @@ function checkout() {
         item.name +
         (item.size ? " | Size: " + item.size : "") +
         " | Quantity: " + item.quantity +
-        " | UGX " + (item.price * item.quantity).toLocaleString("en-UG") +
+        " | " + formatMoney(item.price * item.quantity) +
         "\n";
 
         total += item.price * item.quantity;
 
     });
 
-    message += "\nTotal: UGX " + total.toLocaleString("en-UG");
+    message += "\nTotal: " + formatMoney(total);
 
     message += "\n\nPlease confirm my order. Thank you!";
 
@@ -1698,6 +1998,8 @@ async function loadCurrencies() {
 
         });
 
+        updatePrices();
+
     } catch(error) {
 
         console.log("Currency rates could not be loaded.", error);
@@ -1742,6 +2044,15 @@ function updatePrices() {
     .forEach(element => {
 
         const ugx = Number(element.dataset.price);
+
+        element.textContent = formatMoney(ugx);
+
+    });
+
+    document.querySelectorAll(".sale-price[data-ugx]")
+    .forEach(element => {
+
+        const ugx = Number(element.dataset.ugx);
 
         element.textContent = formatMoney(ugx);
 
