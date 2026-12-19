@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -42,7 +41,6 @@ button, input, select {
 }
 
 /* HEADER */
-
 header {
     background: #000;
     color: #fff;
@@ -204,111 +202,15 @@ header:hover {
     width: 100%;
 }
 
-/* LANGUAGE AND CURRENCY */
-
-.top-options {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding-top: 13px;
-    border-top: 1px solid #222;
-    margin-top: 12px;
-    flex-wrap: wrap;
-}
-
-.option-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.option-label {
-    font-size: 11px;
-    color: #ccc;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.top-options select {
-    background: black;
-    color: white;
-    border: 1px solid #555;
-    padding: 7px;
-    max-width: 180px;
-}
-
-#google_translate_element {
-    display: inline-block;
-    max-width: 180px;
-    overflow: hidden;
-}
-
-.goog-te-gadget {
-    color: white !important;
-    font-size: 0 !important;
-}
-
-.goog-te-gadget select {
-    background: black !important;
-    color: white !important;
-    border: 1px solid #555 !important;
-    padding: 7px;
-    max-width: 180px;
-}
-
-.goog-logo-link,
-.goog-te-gadget span {
-    display: none !important;
-}
-
-/* BOTTOM LANGUAGE AND CURRENCY */
-
-.bottom-options {
-    background: #000;
-    border-top: 1px solid #333;
-    padding: 25px 15px;
-    margin-top: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 35px;
-    flex-wrap: wrap;
-    text-align: center;
-}
-
-.bottom-options .option-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.bottom-options .option-label {
-    display: block;
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 3px;
-}
-
-.bottom-options select,
-.bottom-options .goog-te-gadget select {
-    background: #080808 !important;
-    color: white !important;
-    border: 1px solid #555 !important;
-    padding: 10px;
-}
-
 /* HERO */
-
 .hero {
     min-height: 570px;
     display: flex;
     align-items: center;
     padding: 80px 8%;
     background:
-    linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,.25)),
-    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85");
+        linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,.25)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85");
     background-size: cover;
     background-position: center;
     position: relative;
@@ -351,31 +253,11 @@ header:hover {
 }
 
 @keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* SCROLL REVEAL */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* GENERAL SECTIONS */
-
 section {
     padding: 75px 7%;
 }
@@ -399,7 +281,6 @@ section {
 }
 
 /* CATEGORIES */
-
 .categories {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -423,7 +304,6 @@ section {
     position: absolute;
     inset: 0;
     background: linear-gradient(transparent, rgba(0,0,0,.9));
-    transition: background .4s ease;
 }
 
 .category h3 {
@@ -436,31 +316,18 @@ section {
 
 .category:hover {
     transform: translateY(-5px);
-    background-size: 112%;
 }
 
 .category:hover h3 {
     transform: translateY(-8px);
 }
 
-.women {
-    background-image: url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85");
-}
-
-.men {
-    background-image: url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85");
-}
-
-.lounge {
-    background-image: url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85");
-}
-
-.accessories {
-    background-image: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85");
-}
+.women { background-image: url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"); }
+.men { background-image: url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85"); }
+.lounge { background-image: url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"); }
+.accessories { background-image: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"); }
 
 /* PRODUCTS */
-
 .products {
     background: #101010;
 }
@@ -489,7 +356,6 @@ section {
 }
 
 /* PRODUCT SLIDER */
-
 .slider-container {
     position: relative;
     margin-bottom: 50px;
@@ -514,6 +380,8 @@ section {
     overflow: hidden;
     position: relative;
     transition: transform .4s ease, box-shadow .4s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-card:hover {
@@ -535,6 +403,9 @@ section {
 
 .product-info {
     padding: 17px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .product-info h3 {
@@ -561,15 +432,19 @@ section {
 }
 
 .size-select {
+    display: block;
     width: 100%;
-    padding: 11px;
-    background: #080808;
-    color: white;
-    border: 1px solid #555;
-    margin-bottom: 13px;
+    margin: 6px 0 13px;
+    padding: 10px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    border-radius: 3px;
 }
 
 .order-button {
+    margin-top: auto;
     display: block;
     text-align: center;
     background: white;
@@ -608,13 +483,8 @@ section {
     background: #aaa;
 }
 
-.slider-arrow.left {
-    left: -18px;
-}
-
-.slider-arrow.right {
-    right: -18px;
-}
+.slider-arrow.left { left: -18px; }
+.slider-arrow.right { right: -18px; }
 
 .no-results {
     display: none;
@@ -623,8 +493,7 @@ section {
     padding: 30px;
 }
 
-/* SALE AND DISCOUNTS */
-
+/* SALE & DISCOUNTS */
 .promo-banner {
     text-align: center;
     padding: 40px 15px;
@@ -634,22 +503,12 @@ section {
     animation: bannerGlow 3s ease-in-out infinite;
 }
 
-.promo-banner h2 {
-    font-size: 34px;
-    margin-bottom: 8px;
-}
-
-.promo-banner p {
-    color: #bbb;
-}
+.promo-banner h2 { font-size: 34px; margin-bottom: 8px; }
+.promo-banner p { color: #bbb; }
 
 @keyframes bannerGlow {
-    0%, 100% {
-        border-color: #444;
-    }
-    50% {
-        border-color: #aaa;
-    }
+    0%, 100% { border-color: #444; }
+    50% { border-color: #aaa; }
 }
 
 .product-badge {
@@ -665,33 +524,10 @@ section {
     text-transform: uppercase;
 }
 
-.product-badge:not(.best-seller-badge) {
-    animation: salePulse 2s infinite;
-}
-
-@keyframes salePulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.06);
-    }
-}
-
 .best-seller-badge {
     background: black;
     color: white;
     border: 1px solid white;
-    animation: badgeGlow 2.5s infinite;
-}
-
-@keyframes badgeGlow {
-    0%, 100% {
-        box-shadow: 0 0 0 rgba(255,255,255,0);
-    }
-    50% {
-        box-shadow: 0 0 13px rgba(255,255,255,.4);
-    }
 }
 
 .old-price {
@@ -718,10 +554,46 @@ section {
     font-weight: bold;
     margin-top: 7px;
     margin-bottom: 12px;
+    width: fit-content;
+}
+
+/* WOMEN'S GYM WEAR SETS */
+.sets-section {
+    background: #0d0d0d;
+    border-top: 1px solid #222;
+}
+
+.set-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.set-products .product-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+}
+
+.set-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: #080808;
+}
+
+.set-gallery img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.set-gallery img:only-child {
+    grid-column: 1 / -1;
 }
 
 /* ABOUT */
-
 .about {
     text-align: center;
     max-width: 850px;
@@ -734,7 +606,6 @@ section {
 }
 
 /* LOCATIONS */
-
 .locations {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -754,16 +625,10 @@ section {
     border-color: #aaa;
 }
 
-.location-card h3 {
-    margin-bottom: 12px;
-}
-
-.location-card p {
-    color: #bbb;
-}
+.location-card h3 { margin-bottom: 12px; }
+.location-card p { color: #bbb; }
 
 /* CONTACT */
-
 .contact {
     background: #111;
     text-align: center;
@@ -795,7 +660,6 @@ section {
 }
 
 /* PROFILE MODAL AND BAG */
-
 .modal {
     display: none;
     position: fixed;
@@ -820,14 +684,8 @@ section {
 }
 
 @keyframes modalAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .close-modal {
@@ -841,9 +699,7 @@ section {
     cursor: pointer;
 }
 
-.modal-content h2 {
-    margin-bottom: 20px;
-}
+.modal-content h2 { margin-bottom: 20px; }
 
 .modal-content input {
     width: 100%;
@@ -891,7 +747,6 @@ section {
 }
 
 /* FOOTER */
-
 footer {
     background: #000;
     text-align: center;
@@ -901,494 +756,464 @@ footer {
 }
 
 /* TABLET */
-
 @media(max-width: 1000px) {
-
-    header {
-        padding: 12px 3%;
-    }
-
-    .categories {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    header { padding: 12px 3%; }
+    .categories { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* MOBILE */
-
 @media(max-width: 600px) {
-
-    header {
-        padding: 10px 4%;
-    }
-
-    .header-top {
-        min-height: 82px;
-    }
-
-    .logo img {
-        height: 75px;
-        max-width: 190px;
-    }
-
-    .header-icons {
-        gap: 14px;
-    }
-
-    .nav-menu {
-        gap: 13px;
-        padding-top: 10px;
-    }
-
-    .nav-menu a {
-        font-size: 10px;
-    }
-
-    .categories {
-        grid-template-columns: 1fr;
-    }
-
-    .locations {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 450px;
-    }
-
-    section {
-        padding: 55px 5%;
-    }
-
-    .product-card {
-        flex-basis: 235px;
-    }
-
-    .section-title {
-        font-size: 27px;
-    }
-
-    .promo-banner h2 {
-        font-size: 27px;
-    }
-
-    .bottom-options {
-        gap: 20px;
-    }
+    header { padding: 10px 4%; }
+    .header-top { min-height: 82px; }
+    .logo img { height: 75px; max-width: 190px; }
+    .header-icons { gap: 14px; }
+    .nav-menu { gap: 13px; padding-top: 10px; }
+    .nav-menu a { font-size: 10px; }
+    .categories { grid-template-columns: 1fr; }
+    .locations { grid-template-columns: 1fr; }
+    .hero { min-height: 450px; }
+    section { padding: 55px 5%; }
+    .product-card { flex-basis: 235px; }
+    .section-title { font-size: 27px; }
+    .promo-banner h2 { font-size: 27px; }
+    .set-gallery img { height: 190px; }
 }
 
-/* ACCESSIBILITY: REDUCE MOTION */
-
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
 }
-
-
-
-/* SHOES SECTION — added product styles only; existing site styling remains unchanged */
-.shoe-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-.shoe-products .product-card {
-    width: 100%;
-    min-width: 0;
-}
-.shoe-products .product-card img {
-    height: 290px;
-    object-fit: cover;
-    object-position: center;
-}
-@media(max-width: 600px) {
-    .shoe-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .shoe-products .product-card img { height: 190px; }
-    .shoe-products .product-info { padding: 12px; }
-    .shoe-products .product-info h3 { font-size: 14px; }
-}
-
 </style>
-<style>.size-select{display:block;width:100%;margin:10px 0;padding:10px;border:1px solid #bbb;background:#fff;color:#111;font:inherit;border-radius:3px}.shoe-section .size-select{margin-top:12px}</style></head>
+</head>
 <body>
+
 <!-- HEADER -->
 <header>
-<div class="header-top">
-<div class="header-left"></div>
-<a class="logo" href="#home" aria-label="Cillas Apparel Home">
-<img alt="Cillas Apparel Logo" onerror="this.style.display='none';" src="cillas-logo.png"/>
-</a>
-<div class="header-icons">
-<button class="icon-btn" onclick="toggleSearchBar()" aria-label="Search">
-<svg viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="8"></circle>
-<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-</svg>
-</button>
-<button class="icon-btn" onclick="openModal('profileModal')" aria-label="Account">
-<svg viewBox="0 0 24 24">
-<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-<circle cx="12" cy="7" r="4"></circle>
-</svg>
-</button>
-<button class="icon-btn" onclick="alert('Wishlist coming soon!')" aria-label="Wishlist">
-<svg viewBox="0 0 24 24">
-<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-</svg>
-</button>
-<button class="icon-btn" onclick="openBag()" aria-label="Shopping Bag">
-<svg viewBox="0 0 24 24">
-<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-<line x1="3" y1="6" x2="21" y2="6"></line>
-<path d="M16 10a4 4 0 0 1-8 0"></path>
-</svg>
-<span class="bag-count" id="bagCount">0</span>
-</button>
-</div>
-</div>
-<div class="search-bar-dropdown" id="searchDropdown">
-<div class="search-box">
-<input id="searchInput" placeholder="Search products..." type="search"/>
-<button onclick="searchProducts()">SEARCH</button>
-</div>
-</div>
-<nav class="nav-menu">
-<a href="#home">Home</a>
-<a href="#categories">Collections</a>
-<a href="#products">Shop</a>
-<a href="#about">About</a>
-<a href="#locations">Locations</a>
-<a href="#contact">Contact</a>
-</nav>
+    <div class="header-top">
+        <div class="header-left"></div>
+        <a class="logo" href="#home" aria-label="Cillas Apparel Home">
+            <img alt="Cillas Apparel Logo" onerror="this.style.display='none';" src="cillas-logo.png"/>
+        </a>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="toggleSearchBar()" aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="openModal('profileModal')" aria-label="Account">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="alert('Wishlist coming soon!')" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="openBag()" aria-label="Shopping Bag">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="bag-count" id="bagCount">0</span>
+            </button>
+        </div>
+    </div>
+    <div class="search-bar-dropdown" id="searchDropdown">
+        <div class="search-box">
+            <input id="searchInput" placeholder="Search products..." type="search" onkeydown="if(event.key==='Enter')searchProducts()"/>
+            <button onclick="searchProducts()">SEARCH</button>
+        </div>
+    </div>
+    <nav class="nav-menu">
+        <a href="#home">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#products">Shop</a>
+        <a href="#womens-gym-wear">Women's Sets</a>
+        <a href="#about">About</a>
+        <a href="#locations">Locations</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
+
 <!-- HERO -->
 <section class="hero" id="home">
-<div class="hero-content">
-<h1>STYLE YOUR<br/>ACTIVE LIFE.</h1>
-<p>
-            Discover premium gym wear for men and women,
-            comfortable lounge wear and essential gym accessories.
-        </p>
-<a class="button" href="#products">SHOP COLLECTION</a>
-</div>
-</section>
-<!-- CATEGORIES -->
-<section id="categories">
-<h2 class="section-title">Our Collections</h2>
-<p class="section-description">
-Find your style. Feel confident. Move comfortably.
-</p>
-<div class="categories">
-<a class="category women" href="#products">
-<h3>Women's Gym Wear</h3>
-</a>
-<a class="category men" href="#products">
-<h3>Men's Gym Wear</h3>
-</a>
-<a class="category lounge" href="#products">
-<h3>Lounge Wear</h3>
-</a>
-<a class="category accessories" href="#products">
-<h3>Gym Accessories</h3>
-</a>
-</div>
-</section>
-<!-- PRODUCTS -->
-<section class="products" id="products">
-<h2 class="section-title">Shop Our Products</h2>
-<p class="section-description">
-Explore our collections. Select your size and order.
-</p>
-<div class="promo-banner">
-<h2>SALE &amp; DISCOUNTS</h2>
-<p>Shop your favourite Cillas Apparel pieces at special prices.</p>
-<p>Limited-time offers. Don't miss out!</p>
-</div>
-<h2 class="section-title">SALE &amp; DISCOUNTS</h2>
-<p class="section-description">
-Enjoy special offers on selected products.
-</p>
-<div class="slider-container">
-<button class="slider-arrow left" onclick="document.getElementById('saleSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
-<div class="product-slider" id="saleSlider">
-<div class="product-card" data-category="men" data-name="mens gym shorts sale">
-<span class="product-badge">15% OFF</span>
-<img alt="Men's Gym Shorts" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Men's Gym Shorts</h3>
-<p>Special promotional price.</p>
-<div>
-<span class="old-price">UGX 50,000</span>
-<span class="sale-price" data-ugx="42500">UGX 42,500</span>
-</div>
-<span class="discount-label">SAVE 15%</span>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,&quot;Men's Gym Shorts - SALE&quot;,42500,true)">
-                ADD TO BAG
-            </button>
-</div>
-</div>
-<div class="product-card" data-category="accessories" data-name="gym training gloves sale">
-<span class="product-badge">20% OFF</span>
-<img alt="Gym Training Gloves" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Gym Training Gloves</h3>
-<p>Special promotional price.</p>
-<div>
-<span class="old-price">UGX 35,000</span>
-<span class="sale-price" data-ugx="28000">UGX 28,000</span>
-</div>
-<span class="discount-label">SAVE 20%</span>
-<button class="order-button" onclick='addToBag(this,"Gym Training Gloves - SALE",28000,false)'>
-                ADD TO BAG
-            </button>
-</div>
-</div>
-</div>
-<button class="slider-arrow right" onclick="document.getElementById('saleSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
-</div>
-<!-- BEST SELLERS -->
-<h2 class="section-title">BEST SELLERS</h2>
-<p class="section-description">
-Discover some of our featured Cillas Apparel pieces.
-</p>
-<div class="slider-container">
-<button class="slider-arrow left" onclick="document.getElementById('bestSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
-<div class="product-slider" id="bestSlider">
-<div class="product-card" data-category="accessories" data-name="gym essentials bag best seller">
-<span class="product-badge best-seller-badge">BEST SELLER</span>
-<img alt="Gym Essentials Bag" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Gym Essentials Bag</h3>
-<p>Featured gym accessory.</p>
-<div class="price" data-price="60000">UGX 60,000</div>
-<button class="order-button" onclick="addToBag(this,'Gym Essentials Bag',60000,false)">
-                ADD TO BAG
-            </button>
-</div>
-</div>
-<div class="product-card" data-category="lounge" data-name="everyday lounge set best seller">
-<span class="product-badge best-seller-badge">BEST SELLER</span>
-<img alt="Everyday Lounge Set" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Everyday Lounge Set</h3>
-<p>Comfort meets everyday fashion.</p>
-<div class="price" data-price="150000">UGX 150,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,'Everyday Lounge Set',150000,true)">
-                ADD TO BAG
-            </button>
-</div>
-</div>
-</div>
-<button class="slider-arrow right" onclick="document.getElementById('bestSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
-</div>
-<!-- PRODUCT FILTERS -->
-<div class="filters">
-<button class="active" onclick="filterProducts('all',this)">
-        All Products
-    </button>
-<button onclick="filterProducts('men',this)">
-        Men's Gym Wear
-    </button>
-<button onclick="filterProducts('lounge',this)">
-        Lounge Wear
-    </button>
-<button onclick="filterProducts('accessories',this)">
-        Accessories
-    </button>
-</div>
-<div class="no-results" id="noResults">
-No products found.
-</div>
-<div class="slider-container">
-<button class="slider-arrow left" onclick="slideProducts(-1)">‹</button>
-<div class="product-slider" id="productSlider">
-<!-- WOMEN -->
-<!-- MEN -->
-<div class="product-card" data-category="men" data-name="mens training t shirt">
-<img alt="Men's training shirt" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Men's Training T-Shirt</h3>
-<p>Lightweight gym training top.</p>
-<div class="price" data-price="55000">UGX 55,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,&quot;Men's Training T-Shirt&quot;,55000,true)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="men" data-name="mens gym shorts">
-<img alt="Men's gym shorts" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Men's Gym Shorts</h3>
-<p>Comfortable workout shorts.</p>
-<div class="price" data-price="50000">UGX 50,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,&quot;Men's Gym Shorts&quot;,50000,true)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="men" data-name="mens compression wear">
-<img alt="Men's compression wear" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Men's Compression Wear</h3>
-<p>Performance training outfit.</p>
-<div class="price" data-price="85000">UGX 85,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,&quot;Men's Compression Wear&quot;,85000,true)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<!-- LOUNGE -->
-<div class="product-card" data-category="lounge" data-name="everyday lounge set">
-<img alt="Lounge set" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Everyday Lounge Set</h3>
-<p>Relaxed everyday style.</p>
-<div class="price" data-price="150000">UGX 150,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,'Everyday Lounge Set',150000,true)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="lounge" data-name="relaxed lounge top">
-<img alt="Lounge top" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Relaxed Lounge Top</h3>
-<p>Simple and comfortable.</p>
-<div class="price" data-price="55000">UGX 55,000</div>
-<label class="size-label">Select Size</label>
-<select class="size-select">
-<option value="">Choose Size</option>
-<option>S</option><option>M</option><option>L</option>
-<option>XL</option><option>2XL</option><option>3XL</option>
-</select>
-<button class="order-button" onclick="addToBag(this,'Relaxed Lounge Top',55000,true)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<!-- ACCESSORIES -->
-<div class="product-card" data-category="accessories" data-name="gym training gloves">
-<img alt="Gym gloves" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Gym Training Gloves</h3>
-<p>Grip and hand protection.</p>
-<div class="price" data-price="35000">UGX 35,000</div>
-<button class="order-button" onclick="addToBag(this,'Gym Training Gloves',35000,false)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="accessories" data-name="sports headbands">
-<img alt="Headbands" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Sports Headbands</h3>
-<p>Comfortable sweat-control headbands.</p>
-<div class="price" data-price="15000">UGX 15,000</div>
-<button class="order-button" onclick="addToBag(this,'Sports Headbands',15000,false)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="accessories" data-name="gym essentials bag">
-<img alt="Gym bag" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Gym Essentials Bag</h3>
-<p>Carry your gym essentials.</p>
-<div class="price" data-price="60000">UGX 60,000</div>
-<button class="order-button" onclick="addToBag(this,'Gym Essentials Bag',60000,false)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="accessories" data-name="wrist wraps">
-<img alt="Wrist wraps" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Wrist Wraps</h3>
-<p>Support for your gym sessions.</p>
-<div class="price" data-price="25000">UGX 25,000</div>
-<button class="order-button" onclick="addToBag(this,'Wrist Wraps',25000,false)">
-ADD TO BAG
-</button>
-</div>
-</div>
-<div class="product-card" data-category="accessories" data-name="gym water bottle">
-<img alt="Water bottle" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
-<div class="product-info">
-<h3>Gym Water Bottle</h3>
-<p>Stay hydrated during workouts.</p>
-<div class="price" data-price="25000">UGX 25,000</div>
-<button class="order-button" onclick="addToBag(this,'Gym Water Bottle',25000,false)">
-ADD TO BAG
-</button>
-</div>
-</div>
-</div>
-<button class="slider-arrow right" onclick="slideProducts(1)">›</button>
-</div>
-<!-- SHOES — new products added without changing the existing sections -->
-<section class="shoe-section" id="womens-gym-wear" style="display:block; visibility:visible; opacity:1;"><h2 class="section-title">Women's Gym Wear</h2>
-<h2 class="section-title">Gym Sets</h2>
-<p class="section-description">Comfort meets confidence. Find your perfect fit.</p>
-<div class="set-products">
-<div class="product-card" data-category="gym wear" data-name="purple gym set">
-<div class="set-gallery">
-<img alt="Purple gym set view one" src="data:image/webp;base64,UklGRjSDAABXRUJQVlA4WAoAAAAgAAAAzwIA/wQASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCI"/>
-</div>
-</div>
-</div>
-</section>
+    <div class="hero-content">
+        <h1>STYLE YOUR<br/>ACTIVE LIFE.</h1>
+        <p>Discover premium gym wear for men and women, comfortable lounge wear and essential gym accessories.</p>
+        <a class="button" href="#products">SHOP COLLECTION</a>
+    </div>
 </section>
 
+<!-- CATEGORIES -->
+<section id="categories">
+    <h2 class="section-title">Our Collections</h2>
+    <p class="section-description">Find your style. Feel confident. Move comfortably.</p>
+    <div class="categories">
+        <a class="category women" href="#womens-gym-wear"><h3>Women's Gym Wear</h3></a>
+        <a class="category men" href="#products"><h3>Men's Gym Wear</h3></a>
+        <a class="category lounge" href="#products"><h3>Lounge Wear</h3></a>
+        <a class="category accessories" href="#products"><h3>Gym Accessories</h3></a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2 class="section-title">Shop Our Products</h2>
+    <p class="section-description">Explore our collections. Select your size and order.</p>
+
+    <div class="promo-banner">
+        <h2>SALE &amp; DISCOUNTS</h2>
+        <p>Shop your favourite Cillas Apparel pieces at special prices.</p>
+        <p>Limited-time offers. Don't miss out!</p>
+    </div>
+
+    <div class="slider-container">
+        <button class="slider-arrow left" onclick="document.getElementById('saleSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
+        <div class="product-slider" id="saleSlider">
+            <div class="product-card" data-category="men" data-name="mens gym shorts sale">
+                <span class="product-badge">15% OFF</span>
+                <img alt="Men's Gym Shorts" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Men's Gym Shorts</h3>
+                    <p>Special promotional price.</p>
+                    <div>
+                        <span class="old-price">UGX 50,000</span>
+                        <span class="sale-price" data-ugx="42500">UGX 42,500</span>
+                    </div>
+                    <span class="discount-label">SAVE 15%</span>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,&quot;Men's Gym Shorts - SALE&quot;,42500,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="gym training gloves sale">
+                <span class="product-badge">20% OFF</span>
+                <img alt="Gym Training Gloves" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Gym Training Gloves</h3>
+                    <p>Special promotional price.</p>
+                    <div>
+                        <span class="old-price">UGX 35,000</span>
+                        <span class="sale-price" data-ugx="28000">UGX 28,000</span>
+                    </div>
+                    <span class="discount-label">SAVE 20%</span>
+                    <button class="order-button" onclick='addToBag(this,"Gym Training Gloves - SALE",28000,false)'>ADD TO BAG</button>
+                </div>
+            </div>
+        </div>
+        <button class="slider-arrow right" onclick="document.getElementById('saleSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
+    </div>
+
+    <h2 class="section-title">BEST SELLERS</h2>
+    <p class="section-description">Discover some of our featured Cillas Apparel pieces.</p>
+    <div class="slider-container">
+        <button class="slider-arrow left" onclick="document.getElementById('bestSlider').scrollBy({left:-500,behavior:'smooth'})">‹</button>
+        <div class="product-slider" id="bestSlider">
+            <div class="product-card" data-category="accessories" data-name="gym essentials bag best seller">
+                <span class="product-badge best-seller-badge">BEST SELLER</span>
+                <img alt="Gym Essentials Bag" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Gym Essentials Bag</h3>
+                    <p>Featured gym accessory.</p>
+                    <div class="price" data-price="60000">UGX 60,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Gym Essentials Bag',60000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="lounge" data-name="everyday lounge set best seller">
+                <span class="product-badge best-seller-badge">BEST SELLER</span>
+                <img alt="Everyday Lounge Set" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Everyday Lounge Set</h3>
+                    <p>Comfort meets everyday fashion.</p>
+                    <div class="price" data-price="150000">UGX 150,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,'Everyday Lounge Set',150000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+        </div>
+        <button class="slider-arrow right" onclick="document.getElementById('bestSlider').scrollBy({left:500,behavior:'smooth'})">›</button>
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterProducts('all',this)">All Products</button>
+        <button onclick="filterProducts('women',this)">Women's Gym Wear</button>
+        <button onclick="filterProducts('men',this)">Men's Gym Wear</button>
+        <button onclick="filterProducts('lounge',this)">Lounge Wear</button>
+        <button onclick="filterProducts('accessories',this)">Accessories</button>
+    </div>
+    <div class="no-results" id="noResults">No products found.</div>
+
+    <div class="slider-container">
+        <button class="slider-arrow left" onclick="slideProducts(-1)">‹</button>
+        <div class="product-slider" id="productSlider">
+            <div class="product-card" data-category="women" data-name="purple gym set">
+                <img alt="Purple Gym Set" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Purple Gym Set</h3>
+                    <p>High-support training set.</p>
+                    <div class="price" data-price="250000">UGX 250,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,'Purple Gym Set',250000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="women" data-name="blue two piece set">
+                <img alt="Blue Two-Piece Set" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Blue Two-Piece Set</h3>
+                    <p>Breathable activewear duo.</p>
+                    <div class="price" data-price="150000">UGX 150,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,'Blue Two-Piece Set',150000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="men" data-name="mens training t shirt">
+                <img alt="Men's training shirt" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Men's Training T-Shirt</h3>
+                    <p>Lightweight gym training top.</p>
+                    <div class="price" data-price="55000">UGX 55,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,&quot;Men's Training T-Shirt&quot;,55000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="men" data-name="mens gym shorts">
+                <img alt="Men's gym shorts" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Men's Gym Shorts</h3>
+                    <p>Comfortable workout shorts.</p>
+                    <div class="price" data-price="50000">UGX 50,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,&quot;Men's Gym Shorts&quot;,50000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="men" data-name="mens compression wear">
+                <img alt="Men's compression wear" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Men's Compression Wear</h3>
+                    <p>Performance training outfit.</p>
+                    <div class="price" data-price="85000">UGX 85,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,&quot;Men's Compression Wear&quot;,85000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="lounge" data-name="everyday lounge set">
+                <img alt="Lounge set" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Everyday Lounge Set</h3>
+                    <p>Relaxed everyday style.</p>
+                    <div class="price" data-price="150000">UGX 150,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,'Everyday Lounge Set',150000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="lounge" data-name="relaxed lounge top">
+                <img alt="Lounge top" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Relaxed Lounge Top</h3>
+                    <p>Simple and comfortable.</p>
+                    <div class="price" data-price="55000">UGX 55,000</div>
+                    <label class="size-label">Select Size</label>
+                    <select class="size-select">
+                        <option value="">Choose Size</option>
+                        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                    </select>
+                    <button class="order-button" onclick="addToBag(this,'Relaxed Lounge Top',55000,true)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="gym training gloves">
+                <img alt="Gym gloves" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Gym Training Gloves</h3>
+                    <p>Grip and hand protection.</p>
+                    <div class="price" data-price="35000">UGX 35,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Gym Training Gloves',35000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="sports headbands">
+                <img alt="Headbands" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Sports Headbands</h3>
+                    <p>Comfortable sweat-control headbands.</p>
+                    <div class="price" data-price="15000">UGX 15,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Sports Headbands',15000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="gym essentials bag">
+                <img alt="Gym bag" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Gym Essentials Bag</h3>
+                    <p>Carry your gym essentials.</p>
+                    <div class="price" data-price="60000">UGX 60,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Gym Essentials Bag',60000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="wrist wraps">
+                <img alt="Wrist wraps" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Wrist Wraps</h3>
+                    <p>Support for your gym sessions.</p>
+                    <div class="price" data-price="25000">UGX 25,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Wrist Wraps',25000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="accessories" data-name="gym water bottle">
+                <img alt="Water bottle" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=85"/>
+                <div class="product-info">
+                    <h3>Gym Water Bottle</h3>
+                    <p>Stay hydrated during workouts.</p>
+                    <div class="price" data-price="25000">UGX 25,000</div>
+                    <button class="order-button" onclick="addToBag(this,'Gym Water Bottle',25000,false)">ADD TO BAG</button>
+                </div>
+            </div>
+        </div>
+        <button class="slider-arrow right" onclick="slideProducts(1)">›</button>
+    </div>
+</section>
+
+<!-- WOMEN'S GYM WEAR -->
+<section class="sets-section" id="womens-gym-wear">
+    <h2 class="section-title">Women's Gym Wear</h2>
+    <p class="section-description">Comfort meets confidence. Find your perfect fit.</p>
+    <div class="set-products">
+        <div class="product-card" data-category="women" data-name="purple gym set">
+            <div class="set-gallery">
+                <img alt="Purple gym set view one" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85"/>
+                <img alt="Purple gym set view two" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=85"/>
+            </div>
+            <div class="product-info">
+                <h3>Purple Gym Set</h3>
+                <p>High-support training set in sizes S–3XL.</p>
+                <div class="price" data-price="250000">UGX 250,000</div>
+                <label class="size-label">Select Size</label>
+                <select class="size-select">
+                    <option value="">Choose Size</option>
+                    <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                </select>
+                <button class="order-button" onclick="addToBag(this,'Purple Gym Set',250000,true)">ADD TO BAG</button>
+            </div>
+        </div>
+        <div class="product-card" data-category="women" data-name="blue two piece set">
+            <div class="set-gallery">
+                <img alt="Blue two-piece set" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=85"/>
+            </div>
+            <div class="product-info">
+                <h3>Blue Two-Piece Set</h3>
+                <p>Everyday activewear set in sizes S–3XL.</p>
+                <div class="price" data-price="150000">UGX 150,000</div>
+                <label class="size-label">Select Size</label>
+                <select class="size-select">
+                    <option value="">Choose Size</option>
+                    <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option>
+                </select>
+                <button class="order-button" onclick="addToBag(this,'Blue Two-Piece Set',150000,true)">ADD TO BAG</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="section-title">About Cillas Apparel</h2>
+    <p>Cillas Apparel designs bold, comfortable gym wear, lounge sets, and everyday training accessories made to move with you.</p>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+    <h2 class="section-title">Locations</h2>
+    <div class="locations">
+        <div class="location-card">
+            <h3>Kampala Showroom</h3>
+            <p>Visit us for fittings, pickup, and new seasonal drops.</p>
+        </div>
+        <div class="location-card">
+            <h3>Nationwide Delivery</h3>
+            <p>Fast dispatch across Uganda with size exchanges on eligible items.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-details">
+        <p>Orders &amp; Sizing Support: hello@cillasapparel.example</p>
+    </div>
+    <div class="social-links">
+        <a href="#home">Instagram</a>
+        <a href="#home">TikTok</a>
+        <a href="#home">WhatsApp</a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; Cillas Apparel. All rights reserved.</p>
+</footer>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('profileModal')">&times;</button>
+        <h2>Account Login</h2>
+        <input id="loginEmail" placeholder="Email address" type="email"/>
+        <input id="loginName" placeholder="Full name (optional)" type="text"/>
+        <button class="modal-button" onclick="saveProfile()">CONTINUE</button>
+    </div>
+</div>
+
+<!-- BAG MODAL -->
+<div class="modal" id="bagModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('bagModal')">&times;</button>
+        <h2>Your Bag</h2>
+        <div id="bagItems"></div>
+        <div class="bag-total" id="bagTotal">Total: UGX 0</div>
+        <button class="modal-button" onclick="checkoutBag()">PLACE ORDER</button>
+    </div>
+</div>
+
 <script>
+const STORAGE_KEY = 'cillas_bag_v1';
+let bag = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
 function toggleSearchBar() {
     const bar = document.getElementById('searchDropdown');
     bar.classList.toggle('open');
@@ -1396,6 +1221,144 @@ function toggleSearchBar() {
         document.getElementById('searchInput').focus();
     }
 }
+
+function formatUGX(amount) {
+    return 'UGX ' + Number(amount).toLocaleString('en-US');
+}
+
+function saveBag() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
+    updateBagCount();
+}
+
+function updateBagCount() {
+    document.getElementById('bagCount').textContent = bag.length;
+}
+
+function addToBag(btn, name, price, requiresSize) {
+    const card = btn.closest('.product-card');
+    let size = 'One Size';
+    if (requiresSize) {
+        const select = card ? card.querySelector('.size-select') : null;
+        size = select ? select.value : '';
+        if (!size) {
+            alert('Please select a size first.');
+            if (select) select.focus();
+            return;
+        }
+    }
+    bag.push({ name, price, size });
+    saveBag();
+    const originalText = btn.textContent;
+    btn.textContent = 'ADDED';
+    setTimeout(() => { btn.textContent = originalText; }, 900);
+}
+
+function removeFromBag(index) {
+    bag.splice(index, 1);
+    saveBag();
+    renderBag();
+}
+
+function renderBag() {
+    const container = document.getElementById('bagItems');
+    const totalEl = document.getElementById('bagTotal');
+    if (!bag.length) {
+        container.innerHTML = '<p style="color:#aaa;">Your bag is currently empty.</p>';
+        totalEl.textContent = 'Total: UGX 0';
+        return;
+    }
+    let total = 0;
+    container.innerHTML = bag.map((item, i) => {
+        total += item.price;
+        return `
+            <div class="bag-item">
+                <div><strong>${item.name}</strong></div>
+                <div style="color:#bbb;font-size:13px;">Size: ${item.size} &mdash; ${formatUGX(item.price)}</div>
+                <button onclick="removeFromBag(${i})">Remove</button>
+            </div>
+        `;
+    }).join('');
+    totalEl.textContent = 'Total: ' + formatUGX(total);
+}
+
+function openBag() {
+    renderBag();
+    openModal('bagModal');
+}
+
+function checkoutBag() {
+    if (!bag.length) {
+        alert('Add at least one item before placing an order.');
+        return;
+    }
+    const summary = bag.map(i => `- ${i.name} (${i.size})`).join('\n');
+    alert('Order summary ready:\n' + summary);
+    bag = [];
+    saveBag();
+    renderBag();
+    closeModal('bagModal');
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+function saveProfile() {
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email) {
+        alert('Please enter your email address.');
+        return;
+    }
+    localStorage.setItem('cillas_user_email', email);
+    alert('Signed in as ' + email);
+    closeModal('profileModal');
+}
+
+function filterProducts(category, btn) {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const cards = document.querySelectorAll('#productSlider .product-card, #womens-gym-wear .product-card');
+    let visibleCount = 0;
+    cards.forEach(card => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.style.display = matches ? '' : 'none';
+        if (matches) visibleCount++;
+    });
+    document.getElementById('noResults').style.display = visibleCount ? 'none' : 'block';
+}
+
+function searchProducts() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#productSlider .product-card, #womens-gym-wear .product-card');
+    let visibleCount = 0;
+    cards.forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const matches = !q || name.includes(q);
+        card.style.display = matches ? '' : 'none';
+        if (matches) visibleCount++;
+    });
+    document.getElementById('noResults').style.display = visibleCount ? 'none' : 'block';
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function slideProducts(direction) {
+    const slider = document.getElementById('productSlider');
+    slider.scrollBy({ left: direction * 520, behavior: 'smooth' });
+}
+
+window.addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+    }
+});
+
+updateBagCount();
 </script>
 </body>
 </html>
