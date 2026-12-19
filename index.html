@@ -63,7 +63,7 @@ header:hover {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 20px;
-    min-height: 75px;
+    min-height: 105px;
 }
 
 .logo {
@@ -73,9 +73,11 @@ header:hover {
 }
 
 .logo img {
-    width: 125px;
-    max-height: 70px;
+    width: 220px;
+    height: 100px;
+    max-height: none;
     object-fit: contain;
+    display: block;
 }
 
 .brand-name {
@@ -890,11 +892,17 @@ footer {
     .header-top {
         grid-template-columns: auto 1fr;
         row-gap: 12px;
+        min-height: 95px;
     }
 
     .logo {
         grid-column: 1;
         grid-row: 1;
+    }
+
+    .logo img {
+        width: 180px;
+        height: 90px;
     }
 
     .brand-name {
@@ -931,11 +939,13 @@ footer {
     .header-top {
         grid-template-columns: auto 1fr;
         gap: 10px;
+        min-height: 85px;
     }
 
     .logo img {
-        width: 85px;
-        max-height: 55px;
+        width: 140px;
+        height: 75px;
+        max-height: none;
     }
 
     .brand-name {
