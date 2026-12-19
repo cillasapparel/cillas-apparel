@@ -1512,8 +1512,11 @@ ADD TO BAG
     </button>
   </div>
 </div>
+</div>
+<button class="slider-arrow right" type="button" onclick="slideProducts(1)" aria-label="Scroll products right">›</button>
+</div>
 
-<!-- SNEAKERS — new products added without changing the existing sections -->
+<!-- SNEAKERS — kept as a separate section so the product grid is not trapped inside the horizontal product slider -->
 <div class="shoe-section" id="shoes">
 <h2 class="section-title">Sneakers</h2>
 <p class="section-description">Step out in style.</p>
@@ -1708,6 +1711,27 @@ PROCEED TO ORDER
 </div>
 <!-- GYM SETS — added products; original website design preserved -->
 <style>
+.shoe-section {
+    display: block;
+    width: 100%;
+    clear: both;
+    padding: 75px 7%;
+}
+#gym-sets {
+    display: block;
+    width: 100%;
+    clear: both;
+}
+.shoe-products,
+.set-products {
+    width: 100%;
+    box-sizing: border-box;
+}
+.shoe-products .product-card,
+.set-products .product-card {
+    min-width: 0;
+    max-width: 100%;
+}
 .set-products {
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
