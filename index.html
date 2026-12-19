@@ -209,6 +209,43 @@ header {
     display: none !important;
 }
 
+/* BOTTOM LANGUAGE AND CURRENCY */
+
+.bottom-options {
+    background: #000;
+    border-top: 1px solid #333;
+    padding: 25px 15px;
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.bottom-options .option-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.bottom-options .option-label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.bottom-options select,
+.bottom-options .goog-te-gadget select {
+    background: #080808 !important;
+    color: white !important;
+    border: 1px solid #555 !important;
+    padding: 10px;
+}
+
 /* HERO */
 
 .hero {
@@ -791,27 +828,6 @@ footer {
         font-size: 10px;
     }
 
-    .top-options {
-        justify-content: center;
-        gap: 12px;
-        padding-top: 10px;
-    }
-
-    .option-group {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .option-label {
-        font-size: 10px;
-    }
-
-    .top-options select,
-    .goog-te-gadget select {
-        max-width: 145px;
-        font-size: 11px;
-    }
-
     .categories {
         grid-template-columns: 1fr;
     }
@@ -840,6 +856,10 @@ footer {
         font-size: 27px;
     }
 
+    .bottom-options {
+        gap: 20px;
+    }
+
 }
 
 </style>
@@ -853,21 +873,15 @@ footer {
 
     <div class="header-top">
 
-        <!-- LEFT: LOGO -->
-
         <a href="#home" class="logo">
             <img src="cillas-logo.png"
                  alt="Cillas Apparel Logo"
                  onerror="this.style.display='none';">
         </a>
 
-        <!-- CENTRE: BRAND NAME -->
-
         <a href="#home" class="brand-name">
             CILLAS APPAREL
         </a>
-
-        <!-- RIGHT: SEARCH, LOGIN AND BAG -->
 
         <div class="header-right">
 
@@ -894,8 +908,6 @@ footer {
 
     </div>
 
-    <!-- NAVIGATION -->
-
     <nav class="nav-menu">
         <a href="#home">Home</a>
         <a href="#categories">Collections</a>
@@ -904,25 +916,6 @@ footer {
         <a href="#locations">Locations</a>
         <a href="#contact">Contact</a>
     </nav>
-
-    <!-- LANGUAGE AND CURRENCY BELOW -->
-
-    <div class="top-options">
-
-        <div class="option-group">
-            <span class="option-label">🌐 LANGUAGES</span>
-            <div id="google_translate_element"></div>
-        </div>
-
-        <div class="option-group">
-            <span class="option-label">💱 CURRENCY</span>
-
-            <select id="currencySelector" onchange="changeCurrency()">
-                <option value="UGX">UGX - Uganda Shilling</option>
-            </select>
-        </div>
-
-    </div>
 
 </header>
 
@@ -986,8 +979,6 @@ Find your style. Feel confident. Move comfortably.
 <p class="section-description">
 Explore our collections. Select your size and order.
 </p>
-
-<!-- SALE AND DISCOUNTS -->
 
 <div class="promo-banner">
 
@@ -1692,6 +1683,30 @@ We would love to hear from you.
 <p>Gym Wear | Lounge Wear | Accessories</p>
 
 </footer>
+
+<!-- LANGUAGE AND CURRENCY AT THE VERY BOTTOM -->
+
+<div class="top-options bottom-options">
+
+    <div class="option-group">
+
+        <span class="option-label">🌐 LANGUAGE</span>
+
+        <div id="google_translate_element"></div>
+
+    </div>
+
+    <div class="option-group">
+
+        <span class="option-label">💱 CURRENCY</span>
+
+        <select id="currencySelector" onchange="changeCurrency()">
+            <option value="UGX">UGX - Uganda Shilling</option>
+        </select>
+
+    </div>
+
+</div>
 
 <!-- PROFILE MODAL -->
 
