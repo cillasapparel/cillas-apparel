@@ -62,7 +62,7 @@ header:hover {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    min-height: 64px;
+    min-height: 115px;
 }
 
 .header-left {
@@ -76,10 +76,12 @@ header:hover {
 }
 
 .logo img {
-    height: 46px;
+    height: 110px;
     width: auto;
+    max-width: 280px;
     object-fit: contain;
     display: block;
+    filter: brightness(1.08) contrast(1.08);
 }
 
 .header-icons {
@@ -919,8 +921,13 @@ footer {
         padding: 10px 4%;
     }
 
+    .header-top {
+        min-height: 82px;
+    }
+
     .logo img {
-        height: 40px;
+        height: 75px;
+        max-width: 190px;
     }
 
     .header-icons {
