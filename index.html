@@ -1750,6 +1750,25 @@ PROCEED TO ORDER
  .set-products .product-info {padding:12px;}
  .set-products .product-info h3 {font-size:14px;}
 }
+
+/* PRODUCT QUICK-VIEW */
+.product-card img { cursor: zoom-in; }
+.product-quickview { position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.86); }
+.product-quickview.is-open { display:flex; }
+.quickview-panel { position:relative; width:min(920px,100%); max-height:92vh; overflow:auto; display:grid; grid-template-columns:1.05fr .95fr; gap:0; background:#151515; color:#fff; border:1px solid #444; box-shadow:0 24px 80px rgba(0,0,0,.55); }
+.quickview-image-wrap { min-height:420px; background:#090909; display:flex; align-items:center; justify-content:center; }
+.quickview-image { width:100%; height:100%; max-height:680px; object-fit:contain; }
+.quickview-details { padding:34px 30px; }
+.quickview-details h2 { margin:0 35px 10px 0; font-size:clamp(22px,3vw,30px); }
+.quickview-details .quickview-description { color:#bbb; line-height:1.55; }
+.quickview-close { position:absolute; top:12px; right:14px; z-index:2; width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:#111; font-size:27px; line-height:1; cursor:pointer; }
+.quickview-field { margin:20px 0 0; }
+.quickview-field label { display:block; color:#ddd; font-size:13px; margin-bottom:7px; }
+.quickview-field select { width:100%; padding:13px; color:#fff; background:#080808; border:1px solid #666; }
+.quickview-add { margin-top:24px; padding:14px; width:100%; border:0; background:#fff; color:#111; font-weight:700; cursor:pointer; }
+.quickview-hint { margin-top:12px; color:#999; font-size:12px; }
+@media(max-width:650px) { .product-quickview { padding:10px; } .quickview-panel { grid-template-columns:1fr; max-height:95vh; } .quickview-image-wrap { min-height:0; height: min(42vh,340px); } .quickview-image { max-height:42vh; } .quickview-details { padding:22px 18px; } }
+
 </style>
 
 <script>
@@ -1850,47 +1869,41 @@ function saveBag() {
 
 }
 
-function addToBag(button, name, price, requiresSize) {
+function addToBag(button, name, price, requiresSize, selectedColour) {
 
     const card = button.closest(".product-card");
-
     let size = "";
+    let colour = selectedColour || "";
 
     if(requiresSize) {
-
-        size = card.querySelector(".size-select").value;
-
+        const sizeControl = card && card.querySelector(".size-select");
+        size = sizeControl ? sizeControl.value : "";
         if(!size) {
-
-            alert("Please select your clothing size.");
-
+            alert("Please select a size.");
             return;
-
         }
+    }
 
+    const colourControl = card && card.querySelector(".color-select");
+    if(colourControl) {
+        colour = colourControl.value;
+        if(!colour) {
+            alert("Please select a colour.");
+            return;
+        }
     }
 
     const existing = bag.find(item =>
-        item.name === name && item.size === size
+        item.name === name && item.size === size && (item.colour || "") === colour
     );
 
     if(existing) {
-
         existing.quantity++;
-
     } else {
-
-        bag.push({
-            name: name,
-            price: price,
-            size: size,
-            quantity: 1
-        });
-
+        bag.push({ name, price, size, colour, quantity: 1 });
     }
 
     saveBag();
-
     alert("Product added to your shopping bag!");
 
 }
@@ -1938,6 +1951,7 @@ function renderBag() {
             <strong>${item.name}</strong>
 
             <p>Size: ${item.size || "Not applicable"}</p>
+            <p>Colour: ${item.colour || "As shown"}</p>
 
             <p>${formatMoney(item.price * item.quantity)}</p>
 
@@ -2007,6 +2021,7 @@ function checkout() {
         message +=
         item.name +
         (item.size ? " | Size: " + item.size : "") +
+        (item.colour ? " | Colour: " + item.colour : "") +
         " | Quantity: " + item.quantity +
         " | " + formatMoney(item.price * item.quantity) +
         "\n";
@@ -2257,6 +2272,87 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
+/* PRODUCT IMAGE QUICK-VIEW */
+function openProductQuickview(card) {
+    const image = card.querySelector('img');
+    const info = card.querySelector('.product-info');
+    if(!image || !info) return;
+
+    const title = info.querySelector('h3')?.textContent.trim() || 'Product';
+    const description = info.querySelector('p:not(.price)')?.textContent.trim() || 'Choose your preferred options below.';
+    const priceNode = info.querySelector('.price');
+    const priceText = priceNode?.textContent.trim() || '';
+    const price = Number(priceNode?.dataset.price || priceText.replace(/[^0-9]/g, '')) || 0;
+    const category = (card.dataset.category || '').toLowerCase();
+    const hasSize = !!info.querySelector('.size-select') || category === 'shoes' || category.includes('gym wear') || category === 'lounge' || category === 'men';
+    const existingSize = info.querySelector('.size-select');
+    let sizeOptions = '';
+
+    if(existingSize) {
+        sizeOptions = Array.from(existingSize.options).map(option =>
+            `<option value="${escapeQuickviewText(option.value)}">${escapeQuickviewText(option.textContent.trim())}</option>`
+        ).join('');
+    } else if(category === 'shoes') {
+        sizeOptions = '<option value="">Choose shoe size</option>' + Array.from({length:10},(_,i)=>`<option value="${36+i}">${36+i}</option>`).join('');
+    } else if(hasSize) {
+        sizeOptions = '<option value="">Choose size</option>' + ['XS','S','M','L','XL','2XL','3XL'].map(v=>`<option value="${v}">${v}</option>`).join('');
+    }
+
+    const colours = ['Black','White','Blue','Grey','Pink','Purple','Brown','Burgundy','Green'];
+    const modalCard = document.createElement('div');
+    modalCard.className = 'product-card';
+    modalCard.innerHTML = `
+      <h2>${escapeQuickviewText(title)}</h2>
+      <p class="quickview-description">${escapeQuickviewText(description)}</p>
+      <div class="price" data-price="${price}">${escapeQuickviewText(priceText)}</div>
+      ${hasSize ? `<div class="quickview-field"><label for="quickviewSize">Select size</label><select class="size-select" id="quickviewSize">${sizeOptions}</select></div>` : ''}
+      <div class="quickview-field"><label for="quickviewColour">Select colour</label><select class="color-select" id="quickviewColour"><option value="">Choose colour</option>${colours.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+      <button class="quickview-add" type="button">ADD TO BAG</button>
+      <p class="quickview-hint">Please choose the size and colour you want before adding to your bag. Confirm availability with Cillas Apparel if needed.</p>`;
+
+    const addButton = modalCard.querySelector('.quickview-add');
+    addButton.addEventListener('click', () => addToBag(addButton, title, price, hasSize));
+    document.getElementById('quickviewImage').src = image.currentSrc || image.src;
+    document.getElementById('quickviewImage').alt = title;
+    const details = document.getElementById('quickviewDetails');
+    details.innerHTML = '';
+    details.appendChild(modalCard);
+
+    const modal = document.getElementById('productQuickview');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+}
+
+function escapeQuickviewText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function closeProductQuickview() {
+    const modal = document.getElementById('productQuickview');
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.product-card > img').forEach(image => {
+        image.addEventListener('click', () => openProductQuickview(image.closest('.product-card')));
+        image.setAttribute('tabindex','0');
+        image.setAttribute('role','button');
+        image.setAttribute('aria-label','View product details');
+        image.addEventListener('keydown', event => {
+            if(event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openProductQuickview(image.closest('.product-card'));
+            }
+        });
+    });
+    const quickview = document.getElementById('productQuickview');
+    quickview.addEventListener('click', event => { if(event.target === quickview) closeProductQuickview(); });
+    document.addEventListener('keydown', event => { if(event.key === 'Escape') closeProductQuickview(); });
+});
+
 /* START WEBSITE */
 
 loadCurrencies();
@@ -2266,5 +2362,14 @@ updateBag();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
 </script>
+
+<div class="product-quickview" id="productQuickview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="quickview-panel" role="document">
+    <button class="quickview-close" type="button" aria-label="Close product details" onclick="closeProductQuickview()">&times;</button>
+    <div class="quickview-image-wrap"><img class="quickview-image" id="quickviewImage" alt="Selected product"></div>
+    <div class="quickview-details" id="quickviewDetails"></div>
+  </div>
+</div>
+
 </body>
 </html>
