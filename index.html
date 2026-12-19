@@ -30,6 +30,7 @@ body {
     background: var(--black);
     color: var(--white);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
@@ -50,6 +51,11 @@ header {
     top: 0;
     z-index: 1000;
     border-bottom: 1px solid var(--border);
+    transition: box-shadow .4s ease;
+}
+
+header:hover {
+    box-shadow: 0 5px 20px rgba(255,255,255,.06);
 }
 
 .header-top {
@@ -128,6 +134,7 @@ header {
     border: none;
     cursor: pointer;
     font-size: 13px;
+    transition: color .3s ease;
 }
 
 .header-actions button:hover {
@@ -145,10 +152,27 @@ header {
 .nav-menu a {
     font-size: 13px;
     text-transform: uppercase;
+    position: relative;
+    transition: color .3s ease;
+}
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width .35s ease;
 }
 
 .nav-menu a:hover {
     color: #aaa;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
 }
 
 /* LANGUAGE AND CURRENCY */
@@ -258,6 +282,7 @@ header {
     url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85");
     background-size: cover;
     background-position: center;
+    position: relative;
 }
 
 .hero-content {
@@ -268,12 +293,15 @@ header {
     font-size: clamp(40px, 7vw, 75px);
     line-height: 1.1;
     margin-bottom: 20px;
+    animation: heroReveal 1s ease-out both;
 }
 
 .hero p {
     color: #ddd;
     font-size: 17px;
     margin-bottom: 30px;
+    animation: heroReveal 1.2s ease-out both;
+    animation-delay: .2s;
 }
 
 .button {
@@ -282,10 +310,39 @@ header {
     color: black;
     padding: 14px 28px;
     font-weight: bold;
+    transition: all .35s ease;
+    animation: heroReveal 1.2s ease-out both;
+    animation-delay: .4s;
 }
 
 .button:hover {
     background: #aaa;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,255,255,.15);
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* GENERAL SECTIONS */
@@ -299,6 +356,11 @@ section {
     font-size: 34px;
     margin-bottom: 12px;
     text-transform: uppercase;
+    transition: letter-spacing .4s ease;
+}
+
+.section-title:hover {
+    letter-spacing: 2px;
 }
 
 .section-description {
@@ -323,6 +385,8 @@ section {
     background-size: cover;
     background-position: center;
     position: relative;
+    overflow: hidden;
+    transition: transform .4s ease;
 }
 
 .category::before {
@@ -330,6 +394,7 @@ section {
     position: absolute;
     inset: 0;
     background: linear-gradient(transparent, rgba(0,0,0,.9));
+    transition: background .4s ease;
 }
 
 .category h3 {
@@ -337,6 +402,16 @@ section {
     z-index: 1;
     font-size: 21px;
     text-transform: uppercase;
+    transition: transform .4s ease;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    background-size: 112%;
+}
+
+.category:hover h3 {
+    transform: translateY(-8px);
 }
 
 .women {
@@ -375,6 +450,7 @@ section {
     border: 1px solid #555;
     padding: 11px 18px;
     cursor: pointer;
+    transition: all .35s ease;
 }
 
 .filters button.active,
@@ -408,6 +484,12 @@ section {
     background: #191919;
     overflow: hidden;
     position: relative;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(255,255,255,.09);
 }
 
 .product-card img {
@@ -415,6 +497,11 @@ section {
     height: 270px;
     object-fit: cover;
     display: block;
+    transition: transform .7s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
 }
 
 .product-info {
@@ -463,10 +550,13 @@ section {
     border: none;
     width: 100%;
     cursor: pointer;
+    transition: all .35s ease;
 }
 
 .order-button:hover {
     background: #aaa;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,255,255,.15);
 }
 
 .slider-arrow {
@@ -481,6 +571,12 @@ section {
     font-size: 23px;
     cursor: pointer;
     z-index: 5;
+    transition: transform .3s ease, background .3s ease;
+}
+
+.slider-arrow:hover {
+    transform: translateY(-50%) scale(1.12);
+    background: #aaa;
 }
 
 .slider-arrow.left {
@@ -506,6 +602,7 @@ section {
     background: #080808;
     border: 1px solid #444;
     margin-bottom: 35px;
+    animation: bannerGlow 3s ease-in-out infinite;
 }
 
 .promo-banner h2 {
@@ -515,6 +612,15 @@ section {
 
 .promo-banner p {
     color: #bbb;
+}
+
+@keyframes bannerGlow {
+    0%, 100% {
+        border-color: #444;
+    }
+    50% {
+        border-color: #aaa;
+    }
 }
 
 .product-badge {
@@ -530,10 +636,33 @@ section {
     text-transform: uppercase;
 }
 
+.product-badge:not(.best-seller-badge) {
+    animation: salePulse 2s infinite;
+}
+
+@keyframes salePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
 .best-seller-badge {
     background: black;
     color: white;
     border: 1px solid white;
+    animation: badgeGlow 2.5s infinite;
+}
+
+@keyframes badgeGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255,255,255,0);
+    }
+    50% {
+        box-shadow: 0 0 13px rgba(255,255,255,.4);
+    }
 }
 
 .old-price {
@@ -588,6 +717,12 @@ section {
     background: #171717;
     padding: 30px;
     border: 1px solid #333;
+    transition: transform .4s ease, border-color .4s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-7px);
+    border-color: #aaa;
 }
 
 .location-card h3 {
@@ -621,11 +756,13 @@ section {
 .social-links a {
     border: 1px solid #777;
     padding: 10px 20px;
+    transition: all .35s ease;
 }
 
 .social-links a:hover {
     background: white;
     color: black;
+    transform: translateY(-4px);
 }
 
 /* PROFILE MODAL AND BAG */
@@ -650,6 +787,18 @@ section {
     max-height: 85vh;
     overflow-y: auto;
     position: relative;
+    animation: modalAppear .35s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .close-modal {
@@ -684,6 +833,12 @@ section {
     border: none;
     font-weight: bold;
     cursor: pointer;
+    transition: all .35s ease;
+}
+
+.modal-button:hover {
+    background: #aaa;
+    transform: translateY(-3px);
 }
 
 .bag-item {
@@ -763,7 +918,6 @@ footer {
     .categories {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 /* MOBILE */
@@ -859,7 +1013,25 @@ footer {
     .bottom-options {
         gap: 20px;
     }
+}
 
+/* ACCESSIBILITY: REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 </style>
@@ -2244,6 +2416,44 @@ function googleTranslateElementInit() {
     );
 
 }
+
+/* SCROLL REVEAL ANIMATIONS */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const revealElements = document.querySelectorAll(
+        "section, .section-title, .section-description, " +
+        ".category, .product-card, .promo-banner, " +
+        ".location-card, .about, .contact-details, .social-links"
+    );
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+
+        element.classList.add("reveal");
+
+        observer.observe(element);
+
+    });
+
+});
 
 /* START WEBSITE */
 
