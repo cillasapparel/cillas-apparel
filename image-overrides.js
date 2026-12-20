@@ -1,0 +1,1 @@
+window.CILLAS_IMAGE_OVERRIDES = {};

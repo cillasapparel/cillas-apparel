@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cillas Product Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#222;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:22px}h1{margin:8px 0}section,article{background:white;border-radius:14px;padding:18px;margin:16px 0}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea,button{font:inherit}input:not([type=checkbox]),textarea{width:100%;padding:11px;border:1px solid #bbb;border-radius:8px}button{border:0;border-radius:8px;padding:11px 16px;background:#222;color:white;cursor:pointer;margin:5px 4px 5px 0}button.secondary{background:#e5e1da;color:#222}img{width:90px;height:90px;object-fit:cover;border-radius:8px}.variant{border-top:1px solid #ddd;padding:8px 0}.sizes label{display:inline-block;margin-right:12px;font-weight:400}.note{color:#555;font-size:14px}#message{white-space:pre-wrap}
+</style></head><body><main>
+<p class="note">CILLAS APPAREL</p><h1>Product Editor</h1>
+<p>Prepare new products and their photos for the Cillas shop.</p>
+<section><h2 id="formTitle">Add product</h2>
+<form id="editor">
+<label for="name">Product name</label><input id="name" required maxlength="100">
+<label for="price">Price in UGX</label><input id="price" type="number" min="1" step="1" required>
+<label for="description">Description</label><textarea id="description" rows="3"></textarea>
+<label for="video">Optional product video</label><input id="video" type="file" accept="video/mp4,video/webm">
+<p class="note" id="videoStatus">Choose an MP4 or WebM up to 5 MB.</p>
+<button type="button" class="secondary" id="clearVideo">Remove video</button>
+<label for="category">Category</label><select id="category" style="width:100%;padding:10px"><option value="lounge">Lounge</option><option value="gym wear">Gym wear</option><option value="men">Men</option><option value="shoes">Shoes</option><option value="accessories">Accessories</option><option value="other">Other</option></select>
+<label>Sizes</label><div id="sizes" class="sizes"></div>
+<label>Colours and photos</label><p class="note">Add one photo for each colour. Photos are resized when saved.</p>
+<div id="variants"></div><button type="button" class="secondary" id="addVariant">+ Add colour</button><br>
+<button type="submit">Save product</button><button type="button" class="secondary" id="cancel">Clear form</button>
+</form></section>
+<section><h2>Prepared products</h2><div id="list"></div>
+<button id="export">Download catalog.js</button>
+<p class="note">This download contains the prepared products and photos. A site owner must replace catalog.js in the GitHub repository to publish it. Changes here stay on this device.</p>
+<button class="secondary" id="importButton">Load catalog file</button><input id="importFile" type="file" accept=".js" hidden>
+<p id="message" role="status"></p></section>
+<section id="existingEditor"><h2>Existing product photos</h2>
+<label for="existingSelect">Choose an existing product</label><select id="existingSelect" style="width:100%;padding:10px"></select>
+<p><img id="existingPreview" alt="Current product photo"></p>
+<label for="replaceExisting">Replace photo from phone or laptop</label><input type="file" id="replaceExisting" accept="image/*">
+<button type="button" class="secondary" id="removeExisting">Remove product from shop</button>
+<button type="button" class="secondary" id="restoreExisting">Restore original</button>
+<p id="existingStatus" role="status"></p>
+<button type="button" id="exportImages">Download image-overrides.js</button>
+<p class="note">Keep this download. The site owner must upload it to the repository to publish these changes. Removing a photo removes its product card until restored.</p>
+</section></main><script src="catalog.js"></script><script src="editor.js"></script><script src="existing-products.js"></script><script src="image-overrides.js"></script><script src="existing-editor.js"></script></body></html>
+
+
