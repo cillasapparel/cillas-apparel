@@ -5,6 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Cillas Apparel | Official Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
     --black: #080808;
@@ -1073,6 +1076,111 @@ footer {
     .shoe-products .product-info h3 { font-size: 14px; }
 }
 
+
+/* PREMIUM BRAND POLISH */
+:root { --accent-gold: #d8b779; --soft-white: #f5f1e9; }
+body { background: #090909; color: #f8f7f4; }
+header { background: rgba(5,5,5,.96); backdrop-filter: blur(14px); }
+.brand-name { letter-spacing: 5px; }
+.nav-menu a { letter-spacing: 1.2px; }
+.nav-menu a:hover { color: var(--accent-gold); }
+.hero { min-height: clamp(520px, 68vh, 760px); position: relative; background-position: center 42%; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.38),transparent 78%),linear-gradient(0deg,rgba(0,0,0,.28),transparent 45%); pointer-events:none; }
+.hero-content { position:relative; z-index:1; max-width:680px; }
+.hero h1 { font-size:clamp(42px,6vw,76px); line-height:1.04; letter-spacing:2px; }
+.hero p { max-width:540px; font-size:17px; color:#eee; }
+.button, .review-submit { background:var(--accent-gold); color:#111; border:1px solid var(--accent-gold); font-weight:800; letter-spacing:1.4px; transition:transform .2s ease,background .2s ease; }
+.button:hover, .review-submit:hover { background:#f0d39b; transform:translateY(-2px); }
+.section-title { letter-spacing:2px; }
+.product-card, .category, .location-card { border:1px solid rgba(216,183,121,.18); transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; }
+.product-card:hover, .category:hover, .location-card:hover { transform:translateY(-5px); border-color:rgba(216,183,121,.65); box-shadow:0 14px 34px rgba(0,0,0,.28); }
+.product-card img { cursor:zoom-in; }
+.product-info button, .order-button { transition:background .2s ease,transform .2s ease; }
+footer { border-top:1px solid #34302a; }
+/* REVIEWS */
+.reviews-section { padding:78px 7%; background:linear-gradient(145deg,#151412,#090909 65%); }
+.reviews-heading { text-align:center; margin:0 auto 35px; }
+.reviews-heading .eyebrow { color:var(--accent-gold); font-size:11px; letter-spacing:3px; font-weight:700; }
+.reviews-heading .section-title { margin:10px 0; }
+.reviews-summary { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:.8fr 1.2fr; gap:30px; align-items:stretch; }
+.rating-overview, .review-form-wrap { background:#191817; border:1px solid #39342c; border-radius:14px; padding:30px; }
+.rating-overview { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.rating-overview strong { font-size:62px; line-height:1.1; color:var(--accent-gold); }
+.rating-stars { color:var(--accent-gold); font-size:27px; letter-spacing:4px; margin:10px 0; }
+.rating-overview span { color:#bdb8af; font-size:13px; }
+.review-form-wrap h3, .review-list-heading h3 { font-size:22px; margin-bottom:17px; }
+.review-form { display:grid; gap:9px; }
+.review-form label { font-size:13px; color:#ddd5c8; margin-top:5px; }
+.review-form input, .review-form textarea { width:100%; padding:12px 13px; background:#0d0d0d; color:#fff; border:1px solid #49443b; border-radius:6px; outline:none; }
+.review-form input:focus, .review-form textarea:focus { border-color:var(--accent-gold); }
+.star-picker { display:flex; gap:7px; }
+.star-picker button { border:0; background:transparent; color:#625d54; font-size:30px; padding:0 3px; cursor:pointer; }
+.star-picker button.active { color:var(--accent-gold); }
+.review-submit { padding:13px 18px; border-radius:5px; cursor:pointer; margin-top:8px; }
+.review-note { color:#a9a39a; font-size:11px; line-height:1.5; }
+.review-feedback { min-height:18px; color:var(--accent-gold); font-size:13px; }
+.review-list-heading { max-width:1080px; margin:42px auto 18px; display:flex; justify-content:space-between; align-items:end; gap:15px; }
+.review-list-heading span { color:#a9a39a; font-size:12px; }
+.review-list { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:15px; }
+.review-card { background:#171615; border:1px solid #39342c; border-radius:10px; padding:20px; }
+.review-card .review-card-stars { color:var(--accent-gold); letter-spacing:2px; margin-bottom:8px; }
+.review-card h4 { font-size:15px; margin-bottom:7px; }
+.review-card p { color:#c8c2b8; font-size:13px; overflow-wrap:anywhere; }
+.review-card time { display:block; color:#89847b; font-size:10px; margin-top:13px; }
+.empty-reviews { color:#aaa39a; text-align:center; grid-column:1/-1; padding:22px; border:1px dashed #484238; border-radius:8px; }
+@media(max-width:760px) { .reviews-section { padding:55px 5%; } .reviews-summary { grid-template-columns:1fr; gap:16px; } .rating-overview,.review-form-wrap { padding:22px; } .review-list-heading { display:block; } .review-list-heading span { display:block; margin-top:5px; } .hero { min-height:500px; } }
+
+
+/* POLISHED CILLAS TYPOGRAPHY, PRODUCT CONTROLS & COMPACT REVIEWS */
+:root { --accent-gold:#d8b779; }
+body { font-family:'Manrope',sans-serif; }
+h1,h2,h3,.brand-name,.logo,.section-title { font-family:'Cormorant Garamond',serif; }
+.brand-name { font-size:clamp(25px,3vw,34px); font-weight:700; letter-spacing:3px; }
+.section-title { font-weight:600; letter-spacing:1.2px; }
+.product-info h3 { font-family:'Cormorant Garamond',serif; font-size:23px; font-weight:700; letter-spacing:.2px; }
+.size-label { font-family:'Manrope',sans-serif; font-size:11px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; color:#d8c7a6; margin:10px 0 6px; }
+.size-select,.color-select,.quickview-field select {
+  appearance:none; -webkit-appearance:none; width:100%; min-height:46px; padding:11px 42px 11px 14px;
+  color:#f8f5ef; background-color:#171512; border:1px solid rgba(216,183,121,.58); border-radius:11px;
+  font:600 13px 'Manrope',sans-serif; letter-spacing:.2px; cursor:pointer; outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d8b779' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 15px center; transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
+.size-select:hover,.color-select:hover,.quickview-field select:hover { border-color:#f0d39b; background-color:#211d17; }
+.size-select:focus,.color-select:focus,.quickview-field select:focus { border-color:#f0d39b; box-shadow:0 0 0 3px rgba(216,183,121,.16); }
+.size-select option,.color-select option,.quickview-field select option { background:#171512; color:#fff; }
+.order-button,.quickview-add { border:1px solid #d8b779; border-radius:11px; background:linear-gradient(135deg,#f0d39b,#c69a53); color:#17120a; font:800 12px 'Manrope',sans-serif; letter-spacing:1.25px; padding:14px 16px; box-shadow:0 7px 18px rgba(216,183,121,.13); }
+.order-button:hover,.quickview-add:hover { background:linear-gradient(135deg,#ffe6b6,#d8b779); color:#080808; transform:translateY(-2px); box-shadow:0 10px 22px rgba(216,183,121,.22); }
+.quickview-field label { font-family:'Manrope',sans-serif; font-weight:800; letter-spacing:.8px; text-transform:uppercase; font-size:11px; }
+.compact-reviews { padding:32px 7%; background:linear-gradient(110deg,#15130f,#090909); border-top:1px solid rgba(216,183,121,.18); border-bottom:1px solid rgba(216,183,121,.18); }
+.compact-review-inner { max-width:1180px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.compact-review-copy .eyebrow,.review-modal-card .eyebrow { color:var(--accent-gold); font:800 10px 'Manrope',sans-serif; letter-spacing:2.5px; }
+.compact-review-copy .section-title { margin:5px 0 0; font-size:clamp(25px,3vw,35px); }
+.compact-review-copy p { color:#bdb7ad; font-size:12px; }
+.compact-review-action { display:flex; align-items:center; gap:20px; }
+.compact-rating { display:grid; grid-template-columns:auto auto; align-items:center; column-gap:9px; }
+.compact-rating strong { color:var(--accent-gold); font:700 26px 'Manrope',sans-serif; }
+.compact-rating .rating-stars { margin:0; font-size:16px; letter-spacing:1px; }
+.compact-rating small { grid-column:1/-1; color:#aaa39a; font:11px 'Manrope',sans-serif; }
+.leave-review-button { border:1px solid var(--accent-gold); border-radius:30px; padding:13px 19px; background:transparent; color:#f3d49c; font:800 11px 'Manrope',sans-serif; letter-spacing:1px; cursor:pointer; transition:.2s ease; white-space:nowrap; }
+.leave-review-button:hover { color:#111; background:var(--accent-gold); transform:translateY(-2px); }
+.compact-reviews .review-list { max-width:1180px; margin:20px auto 0; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+.compact-reviews .review-card { padding:14px 16px; border-radius:10px; background:#151412; }
+.compact-reviews .review-card h4 { font-family:'Manrope',sans-serif; }
+.compact-reviews .empty-reviews { padding:12px; font-size:12px; }
+.review-modal { display:none; position:fixed; inset:0; z-index:3000; padding:18px; background:rgba(0,0,0,.78); backdrop-filter:blur(7px); align-items:center; justify-content:center; }
+.review-modal.open { display:flex; }
+.review-modal-card { position:relative; width:min(100%,470px); max-height:92vh; overflow:auto; padding:32px; background:linear-gradient(145deg,#211e19,#101010); border:1px solid rgba(216,183,121,.48); border-radius:18px; box-shadow:0 24px 80px rgba(0,0,0,.6); }
+.review-modal-card h2 { margin:7px 35px 3px 0; font-size:34px; }
+.review-modal-intro { color:#bdb7ad; font-size:12px; margin-bottom:17px; }
+.review-modal-close { position:absolute; top:12px; right:14px; width:36px; height:36px; border:1px solid #5c503d; border-radius:50%; background:#171512; color:#fff; font-size:24px; cursor:pointer; }
+.review-modal .review-form { gap:8px; }
+.review-modal .review-form label { font:700 11px 'Manrope',sans-serif; letter-spacing:.6px; text-transform:uppercase; color:#dfd2bc; }
+.review-modal .review-form input:not([type=hidden]),.review-modal .review-form textarea { border:1px solid #514737; border-radius:9px; background:#0d0d0d; padding:12px; font:13px 'Manrope',sans-serif; }
+.review-modal .review-form input:focus,.review-modal .review-form textarea:focus { border-color:var(--accent-gold); }
+.review-modal .review-submit { width:100%; border-radius:9px; }
+@media(max-width:760px) { .compact-review-inner,.compact-review-action { align-items:flex-start; flex-direction:column; } .compact-review-action { gap:12px; } .compact-reviews { padding:26px 5%; } .review-modal-card { padding:25px 20px; } }
+
 </style>
 </head>
 <body>
@@ -1106,6 +1214,7 @@ footer {
 <a href="#products">Shop</a>
 <a href="#about">About</a>
 <a href="#locations">Locations</a>
+<a href="#reviews">Reviews</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -1618,6 +1727,43 @@ ADD TO BAG
 </div>
 </div>
 </section></section>
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews-section compact-reviews" id="reviews">
+  <div class="compact-review-inner">
+    <div class="compact-review-copy">
+      <span class="eyebrow">THE CILLAS COMMUNITY</span>
+      <h2 class="section-title">Your opinion matters.</h2>
+      <p>Have a Cillas favourite? Share your experience with us.</p>
+    </div>
+    <div class="compact-review-action">
+      <div class="compact-rating"><strong id="averageRating">—</strong><span class="rating-stars" id="averageStars" aria-label="No ratings yet">☆☆☆☆☆</span><small id="reviewCount">Be the first to review</small></div>
+      <button class="leave-review-button" type="button" onclick="openReviewModal()">☆ &nbsp; LEAVE A REVIEW</button>
+    </div>
+  </div>
+  <div class="review-list" id="reviewList"><p class="empty-reviews">No reviews yet. Be the first to share your experience.</p></div>
+</section>
+<div class="review-modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="review-modal-card">
+    <button class="review-modal-close" type="button" aria-label="Close review form" onclick="closeReviewModal()">×</button>
+    <span class="eyebrow">CILLAS APPAREL</span>
+    <h2 id="reviewModalTitle">Leave a review</h2>
+    <p class="review-modal-intro">Tell us what you think. Your feedback helps us do better.</p>
+    <form id="reviewForm" class="review-form">
+      <label for="reviewName">Your name</label>
+      <input id="reviewName" name="name" type="text" maxlength="50" placeholder="Enter your name" required>
+      <label>Your rating</label>
+      <div class="star-picker" role="radiogroup" aria-label="Choose a rating">
+        <button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button>
+      </div>
+      <input id="reviewRating" type="hidden" value="0">
+      <label for="reviewText">Your experience</label>
+      <textarea id="reviewText" rows="4" maxlength="500" placeholder="What did you love about your purchase?" required></textarea>
+      <button class="review-submit" type="submit">SUBMIT REVIEW</button>
+      <p class="review-note">Reviews are currently saved on this device.</p>
+      <p class="review-feedback" id="reviewFeedback" role="status"></p>
+    </form>
+  </div>
+</div>
 <!-- ABOUT -->
 <section id="about">
 <div class="about">
@@ -2373,6 +2519,76 @@ document.addEventListener('DOMContentLoaded', () => {
     const quickview = document.getElementById('productQuickview');
     quickview.addEventListener('click', event => { if(event.target === quickview) closeProductQuickview(); });
     document.addEventListener('keydown', event => { if(event.key === 'Escape') closeProductQuickview(); });
+});
+
+
+/* CUSTOMER REVIEWS — browser-local demo storage */
+let selectedReviewRating = 0;
+function openReviewModal() {
+  const modal = document.getElementById('reviewModal');
+  if(!modal) return;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('reviewName')?.focus(),80);
+}
+function closeReviewModal() {
+  const modal = document.getElementById('reviewModal');
+  if(!modal) return;
+  modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+document.addEventListener('click', event => { if(event.target?.id === 'reviewModal') closeReviewModal(); });
+document.addEventListener('keydown', event => { if(event.key === 'Escape') closeReviewModal(); });
+
+function renderReviews() {
+  const reviews = JSON.parse(localStorage.getItem('cillasReviews') || '[]');
+  const list = document.getElementById('reviewList');
+  const average = document.getElementById('averageRating');
+  const stars = document.getElementById('averageStars');
+  const count = document.getElementById('reviewCount');
+  if(!list) return;
+  if(!reviews.length) {
+    average.textContent = '—'; stars.textContent = '☆☆☆☆☆';
+    stars.setAttribute('aria-label','No ratings yet'); count.textContent = 'Be the first to review';
+    list.innerHTML = '<p class="empty-reviews">No reviews yet. Your feedback can be the first!</p>';
+    return;
+  }
+  const avg = reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length;
+  average.textContent = avg.toFixed(1);
+  stars.textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5-Math.round(avg));
+  stars.setAttribute('aria-label',avg.toFixed(1)+' out of 5 stars');
+  count.textContent = reviews.length + (reviews.length===1?' review':' reviews');
+  list.innerHTML = reviews.slice().reverse().map(r => `<article class="review-card"><div class="review-card-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><h4>${escapeReviewText(r.name)}</h4><p>${escapeReviewText(r.text)}</p><time>${new Date(r.date).toLocaleDateString()}</time></article>`).join('');
+}
+function escapeReviewText(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('reviewForm');
+  if(!form) return;
+  const ratingInput = document.getElementById('reviewRating');
+  const starButtons = [...document.querySelectorAll('.star-picker button')];
+  starButtons.forEach(button => button.addEventListener('click', () => {
+    selectedReviewRating = Number(button.dataset.rating);
+    ratingInput.value = selectedReviewRating;
+    starButtons.forEach(b => b.classList.toggle('active', Number(b.dataset.rating) <= selectedReviewRating));
+  }));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = document.getElementById('reviewName').value.trim();
+    const reviewText = document.getElementById('reviewText').value.trim();
+    const feedback = document.getElementById('reviewFeedback');
+    if(!name || !reviewText || !selectedReviewRating) { feedback.textContent = 'Please enter your name, select a star rating and write a review.'; return; }
+    const reviews = JSON.parse(localStorage.getItem('cillasReviews') || '[]');
+    reviews.push({name, text:reviewText, rating:selectedReviewRating, date:new Date().toISOString()});
+    localStorage.setItem('cillasReviews', JSON.stringify(reviews));
+    form.reset(); selectedReviewRating = 0; ratingInput.value = 0;
+    starButtons.forEach(b=>b.classList.remove('active'));
+    feedback.textContent = 'Thank you! Your review has been saved on this device.';
+    renderReviews();
+    setTimeout(closeReviewModal, 900);
+  });
+  renderReviews();
 });
 
 /* START WEBSITE */
