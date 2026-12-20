@@ -1,0 +1,1 @@
+window.CILLAS_CATALOG = [];
