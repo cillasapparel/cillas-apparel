@@ -3,10 +3,28 @@
 <title>Cillas Product Editor</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#222;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:22px}h1{margin:8px 0}section,article{background:white;border-radius:14px;padding:18px;margin:16px 0}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea,button{font:inherit}input:not([type=checkbox]),textarea{width:100%;padding:11px;border:1px solid #bbb;border-radius:8px}button{border:0;border-radius:8px;padding:11px 16px;background:#222;color:white;cursor:pointer;margin:5px 4px 5px 0}button.secondary{background:#e5e1da;color:#222}img{width:90px;height:90px;object-fit:cover;border-radius:8px}.variant{border-top:1px solid #ddd;padding:8px 0}.sizes label{display:inline-block;margin-right:12px;font-weight:400}.note{color:#555;font-size:14px}#message{white-space:pre-wrap}
+.preview-note{display:inline-block;background:#fff2cf;color:#694900;padding:8px 12px;border-radius:8px;font-size:14px}
+.manager-nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.manager-nav button{flex:1 1 auto;background:#e5e1da;color:#222;margin:0}
+.manager-nav button[aria-pressed=true]{background:#222;color:#fff}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,480px);max-height:88vh;overflow:auto;color:#222}
+dialog::backdrop{background:#0008}
+.dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#existingPreview{width:100%;height:220px;object-fit:contain;background:#f5f3ef}
+#existingGallery button span{display:block;padding:5px 2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #766341;outline-offset:2px}
+@media(max-width:480px){main{padding:12px}section,article{padding:14px}.manager-nav button{font-size:14px;padding:10px}dialog{padding:14px}}
 </style></head><body><main>
-<p class="note">CILLAS APPAREL</p><h1>Product Editor</h1>
-<p>Prepare new products and their photos for the Cillas shop.</p>
-<section><h2 id="formTitle">Add product</h2>
+<p class="note">CILLAS APPAREL</p><h1>Product Manager</h1>
+<p>Manage product photos and prepare new listings.</p>
+<p class="preview-note">Preview mode · Changes are saved as downloads.</p>
+<nav class="manager-nav" aria-label="Product Manager">
+<button type="button" data-panel="existingEditor" aria-pressed="true">Product gallery</button>
+<button type="button" data-panel="newPanel" aria-pressed="false">+ Add product</button>
+<button type="button" data-panel="draftPanel" aria-pressed="false">Prepared products</button>
+</nav>
+<section id="newPanel" hidden><h2 id="formTitle">Add product</h2>
 <form id="editor">
 <label for="name">Product name</label><input id="name" required maxlength="100">
 <label for="price">Price in UGX</label><input id="price" type="number" min="1" step="1" required>
@@ -20,20 +38,26 @@
 <div id="variants"></div><button type="button" class="secondary" id="addVariant">+ Add colour</button><br>
 <button type="submit">Save product</button><button type="button" class="secondary" id="cancel">Clear form</button>
 </form></section>
-<section><h2>Prepared products</h2><div id="list"></div>
+<section id="draftPanel" hidden><h2>Prepared products</h2><div id="list"></div>
 <button id="export">Download catalog.js</button>
 <p class="note">This download contains the prepared products and photos. A site owner must replace catalog.js in the GitHub repository to publish it. Changes here stay on this device.</p>
 <button class="secondary" id="importButton">Load catalog file</button><input id="importFile" type="file" accept=".js" hidden>
 <p id="message" role="status"></p></section>
-<section id="existingEditor"><h2>Existing product photos</h2>
+<section id="existingEditor"><h2>Product gallery</h2>
+<p class="note">Tap a product to view or replace its photo.</p>
+<label for="gallerySearch">Search products</label><input id="gallerySearch" type="search" placeholder="Search by name">
+<div id="existingGallery"></div>
+<button type="button" id="exportImages">Download photo changes</button>
+<p class="note">Photo changes must be uploaded to the website separately.</p>
+<dialog id="photoDialog"><div class="dialog-heading"><h2>Product photo</h2><button type="button" class="secondary" id="closePhotoDialog">Close</button></div>
 <label for="existingSelect">Choose an existing product</label><select id="existingSelect" style="width:100%;padding:10px"></select>
 <p><img id="existingPreview" alt="Current product photo"></p>
 <label for="replaceExisting">Replace photo from phone or laptop</label><input type="file" id="replaceExisting" accept="image/*">
 <button type="button" class="secondary" id="removeExisting">Remove product from shop</button>
 <button type="button" class="secondary" id="restoreExisting">Restore original</button>
 <p id="existingStatus" role="status"></p>
-<button type="button" id="exportImages">Download image-overrides.js</button>
-<p class="note">Keep this download. The site owner must upload it to the repository to publish these changes. Removing a photo removes its product card until restored.</p>
+<p class="note">Removing a product marks its card for removal from the shop.</p>
+</dialog>
 </section></main><script>window.CILLAS_CATALOG = [];
 </script><script>(function(){
 const $=id=>document.getElementById(id);
@@ -113,6 +137,7 @@ $("editor").onsubmit=e=>{
  if(!p.name)return;
  if(editing<0)products.push(p);else products[editing]=p;
  reset();render();message("Product prepared. Download the catalog when ready.");
+ document.dispatchEvent(new Event("productprepared"));
 };
 $("export").onclick=()=>{
  const blob=new Blob(["window.CILLAS_CATALOG = "+JSON.stringify(products)+";\n"],{type:"text/javascript"});
@@ -141,15 +166,21 @@ reset();render();
  const current=()=>products[Number(select.value)];
  const grid=document.createElement("div");
  grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:12px 0";
- select.before(grid);
+ document.getElementById("existingGallery").append(grid);
+ const dialog=document.getElementById("photoDialog");
+ document.getElementById("closePhotoDialog").onclick=()=>dialog.close();
  const tiles=products.map((p,i)=>{
   const button=document.createElement("button");button.type="button";button.className="secondary";
   button.style.cssText="margin:0;padding:6px;text-align:left;font-size:13px;overflow-wrap:anywhere";
   const img=document.createElement("img");img.loading="lazy";img.alt="";img.style.cssText="width:100%;height:90px;object-fit:cover";
   const label=document.createElement("span");label.textContent=p.name||p.key;
-  button.append(img,label);button.onclick=()=>{select.value=String(i);show()};
+  button.append(img,label);button.onclick=()=>{select.value=String(i);show();dialog.showModal()};
   grid.append(button);return {button,img};
  });
+ document.getElementById("gallerySearch").oninput=function(){
+  const query=this.value.trim().toLowerCase();
+  tiles.forEach(({button},i)=>button.hidden=!!query&&!((products[i].name||"")+" "+products[i].key).toLowerCase().includes(query));
+ };
  function show(){
   const p=current();if(!p)return;
   const image=Object.prototype.hasOwnProperty.call(changes,p.key)?changes[p.key]:p.image;
@@ -183,6 +214,20 @@ reset();render();
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="image-overrides.js";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  show();
+})();
+</script><script>(function(){
+ const buttons=[...document.querySelectorAll("[data-panel]")];
+ const panels=["existingEditor","newPanel","draftPanel"];
+ function openPanel(id){
+  panels.forEach(p=>document.getElementById(p).hidden=p!==id);
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===id)));
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ buttons.forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));
+ document.addEventListener("productprepared",()=>openPanel("draftPanel"));
+ document.getElementById("list").addEventListener("click",e=>{
+  if(e.target.tagName==="BUTTON" && e.target.textContent==="Edit")openPanel("newPanel");
+ });
 })();
 </script></body></html>
 
