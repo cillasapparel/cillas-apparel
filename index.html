@@ -1438,7 +1438,7 @@ h1,h2,h3,h4,.section-title,.brand-name,.logo,.product-info h3 { font-family:'Jos
 }
 
 /* CILLAS VIDEO JOURNAL — four vertical video tiles inspired by the reference */
-.cillas-video-section { padding:78px 4.3% 86px; background:#f1eee8; color:#101010; }
+.cillas-video-section { padding:78px 4.3% 86px; background:var(--black); color:var(--white); }
 .cillas-video-head { max-width:1380px; margin:0 auto 28px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; }
 .cillas-video-eyebrow { display:block; margin-bottom:9px; font-size:11px; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; color:#666; }
 .cillas-video-title { font-size:clamp(28px,3.3vw,43px); line-height:1.08; font-weight:500; letter-spacing:-.8px; }
@@ -2326,50 +2326,10 @@ Find us at our two convenient locations in Kampala.
 </a>
 </div>
 </section>
-<!-- CILLAS VIDEO JOURNAL
-     Upload your clips to a GitHub folder named "videos" and keep these filenames,
-     or change the src values below to match your uploaded video filenames.
--->
-<section class="cillas-video-section" id="cillas-videos" aria-labelledby="cillasVideosTitle">
-  <div class="cillas-video-head">
-    <div>
-      <span class="cillas-video-eyebrow">THE CILLAS EDIT</span>
-      <h2 class="cillas-video-title" id="cillasVideosTitle">Cillas in motion.</h2>
-    </div>
-    <div class="cillas-video-social">
-      <a href="https://www.instagram.com/cillas_apparel/" target="_blank" rel="noopener">Instagram @cillas_apparel</a>
-      <a href="https://www.tiktok.com/@cillasapparel" target="_blank" rel="noopener">TikTok @cillasapparel</a>
-    </div>
-  </div>
-  <div class="cillas-video-grid">
-    <article class="cillas-video-card">
-      <video controls muted loop playsinline preload="metadata"><source src="videos/cillas-video-01.mp4" type="video/mp4"></video>
-      <div class="cillas-video-placeholder"><span class="video-play-mark">▶</span><strong>Training & movement</strong><small>Upload: videos/cillas-video-01.mp4</small></div>
-    </article>
-    <article class="cillas-video-card">
-      <video controls muted loop playsinline preload="metadata"><source src="videos/cillas-video-02.mp4" type="video/mp4"></video>
-      <div class="cillas-video-placeholder"><span class="video-play-mark">▶</span><strong>New arrivals</strong><small>Upload: videos/cillas-video-02.mp4</small></div>
-    </article>
-    <article class="cillas-video-card">
-      <video controls muted loop playsinline preload="metadata"><source src="videos/cillas-video-03.mp4" type="video/mp4"></video>
-      <div class="cillas-video-placeholder"><span class="video-play-mark">▶</span><strong>Style & everyday wear</strong><small>Upload: videos/cillas-video-03.mp4</small></div>
-    </article>
-    <article class="cillas-video-card">
-      <video controls muted loop playsinline preload="metadata"><source src="videos/cillas-video-04.mp4" type="video/mp4"></video>
-      <div class="cillas-video-placeholder"><span class="video-play-mark">▶</span><strong>Behind the scenes</strong><small>Upload: videos/cillas-video-04.mp4</small></div>
-    </article>
-  </div>
-</section>
-<script>
-// Reveal each video once its file has loaded; otherwise keep the upload guide visible.
-document.querySelectorAll('.cillas-video-card video').forEach(video => {
-  const card = video.closest('.cillas-video-card');
-  const reveal = () => card.classList.add('has-video');
-  video.addEventListener('loadedmetadata', reveal, { once:true });
-  video.addEventListener('canplay', reveal, { once:true });
-});
-</script>
-
+<section class="cillas-video-section"><div class="cillas-video-grid"><article class="cillas-video-card"><video controls playsinline preload="metadata" src="file:///C:/Users/MUKISA%20PERCY/Desktop/Cillas/2025_06_23_09_50_23_IMG_2529.MOV"></video></article>
+<article class="cillas-video-card"><video controls playsinline preload="metadata" src="file:///C:/Users/MUKISA%20PERCY/Desktop/Cillas/2025_06_23_20_12_50_IMG_2528.MOV"></video></article>
+<article class="cillas-video-card"><video controls playsinline preload="metadata" src="file:///C:/Users/MUKISA%20PERCY/Desktop/Cillas/2025_06_27_00_45_17_IMG_2530.MOV"></video></article>
+<article class="cillas-video-card"><video controls playsinline preload="metadata" src="file:///C:/Users/MUKISA%20PERCY/Desktop/Cillas/2025_06_27_09_09_16_IMG_2527.MOV"></video></article></div></section>
 <!-- PREMIUM CILLAS FOOTER -->
 <footer class="cillas-footer">
   <div class="footer-inner">
