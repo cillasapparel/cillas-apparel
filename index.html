@@ -1753,6 +1753,25 @@ section h2:not(.section-title) { font-size: clamp(23px, 2.3vw, 28px); }
 .cillas-video-card { aspect-ratio:9/16; background:#080808; }
 .cillas-video-card video { object-fit:contain; background:#080808; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap">
+<style>
+h1, h2, h3, h4, h5, h6, .brand-name, .section-title {
+  font-family: "ITC Bauhaus", "Outfit", "Century Gothic", sans-serif !important;
+}
+</style>
+<style>
+.product-badge, .product-badge.best-seller-badge {
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 5px 8px;
+  min-width: 76px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.discount-label { font-size: 9px; padding: 3px 7px; }
+</style>
 </head>
 <body>
 <!-- HEADER -->
@@ -2331,10 +2350,45 @@ Find us at our two convenient locations in Kampala.
 </a>
 </div>
 </section>
-<section class="cillas-video-section"><div class="cillas-video-grid"><article class="cillas-video-card"><video controls playsinline preload="metadata" src="./2025_06_23_09_50_23_IMG_2529.mp4"></video></article>
+<section class="cillas-video-section"><div class="cillas-video-grid" id="cillasVideoGrid"><article class="cillas-video-card"><video controls playsinline preload="metadata" src="./2025_06_23_09_50_23_IMG_2529.mp4"></video></article>
 <article class="cillas-video-card"><video controls playsinline preload="metadata" src="./2025_06_23_20_12_50_IMG_2528.mp4"></video></article>
 <article class="cillas-video-card"><video controls playsinline preload="metadata" src="./2025_06_27_00_45_17_IMG_2530.mp4"></video></article>
 <article class="cillas-video-card"><video controls playsinline preload="metadata" src="./2025_06_27_09_09_16_IMG_2527.mp4"></video></article></div></section>
+<script>
+(function () {
+  const grid = document.getElementById("cillasVideoGrid");
+  if (!grid) return;
+
+  fetch("https://api.github.com/repos/cillasapparel/cillas-apparel/contents/?ref=main")
+    .then(response => {
+      if (!response.ok) throw new Error("Video list unavailable");
+      return response.json();
+    })
+    .then(files => {
+      if (!Array.isArray(files)) return;
+      const videos = files.filter(file =>
+        file.type === "file" && /\.mp4$/i.test(file.name)
+      );
+      if (!videos.length) return;
+      const cards = videos.map((file, index) => {
+        const card = document.createElement("article");
+        card.className = "cillas-video-card";
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", "Cillas video " + (index + 1));
+        video.src = "./" + encodeURIComponent(file.name);
+        card.appendChild(video);
+        return card;
+      });
+      grid.replaceChildren(...cards);
+    })
+    .catch(() => {
+      // Keep the existing videos available if GitHub's list cannot be loaded.
+    });
+})();
+</script>
 <!-- PREMIUM CILLAS FOOTER -->
 <footer class="cillas-footer">
   <div class="footer-inner">
@@ -3163,7 +3217,27 @@ function openProductQuickview(card) {
     const addButton = modalCard.querySelector('.quickview-add');
     addButton.addEventListener('click', () => addToBag(addButton, title, price, hasSize));
 
-    document.getElementById('quickviewImage').src = image.currentSrc || image.src;
+        const previewImage = document.getElementById('quickviewImage');
+    const previewPlaceholder = document.getElementById('cillasImagePlaceholder');
+    const previewSource = image.currentSrc || image.src;
+    previewImage.hidden = false;
+    if (previewPlaceholder) previewPlaceholder.hidden = true;
+    previewImage.onload = () => {
+      previewImage.hidden = false;
+      if (previewPlaceholder) previewPlaceholder.hidden = true;
+    };
+    previewImage.onerror = () => {
+      if (location.protocol === 'file:' && previewImage.dataset.triedOnline !== 'yes') {
+        previewImage.dataset.triedOnline = 'yes';
+        const filename = previewSource.split(/[\\/]/).pop();
+        previewImage.src = 'https://www.cillasapparel.com/' + filename;
+        return;
+      }
+      previewImage.hidden = true;
+      if (previewPlaceholder) previewPlaceholder.hidden = false;
+    };
+    previewImage.dataset.triedOnline = 'no';
+    previewImage.src = previewSource;
     document.getElementById('quickviewImage').alt = title;
     const details = document.getElementById('quickviewDetails');
     details.innerHTML = '';
@@ -3364,7 +3438,7 @@ updateBag();
 <div class="product-quickview" id="productQuickview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
   <div class="quickview-panel" role="document">
     <button class="quickview-close" type="button" aria-label="Close product details" onclick="closeProductQuickview()">&times;</button>
-    <div class="quickview-image-wrap"><img class="quickview-image" id="quickviewImage" alt="Selected product"></div>
+    <div class="quickview-image-wrap"><img class="quickview-image" id="quickviewImage" alt="Selected product"><div class="cillas-image-placeholder" id="cillasImagePlaceholder" hidden><span>CILLAS APPAREL</span><p>Product image unavailable</p></div></div>
     <div class="quickview-details" id="quickviewDetails"></div>
   </div>
 </div>
@@ -3497,7 +3571,131 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-</body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+.cillas-size-guide { padding:16px; background:rgba(0,0,0,.86); }
+.cillas-size-guide .cillas-size-guide-panel {
+  display:block; width:min(620px,100%); max-height:92vh; max-height:92dvh;
+  overflow:auto; background:#fff; color:#111; border:1px solid #333;
+  box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+.cillas-size-guide .cillas-size-guide-form {
+  padding:clamp(24px,5vw,44px); padding-top:54px;
+}
+.cillas-size-guide .cillas-size-guide-kicker { color:#444; }
+.cillas-size-guide .cillas-size-guide-form h2 {
+  color:#111; line-height:1.15; margin:0 0 12px;
+}
+.cillas-size-guide .cillas-size-guide-form > p { color:#444; margin-bottom:24px; }
+.cillas-size-guide .cillas-measure-grid {
+  display:flex; flex-direction:column; gap:16px;
+}
+.cillas-size-guide .cillas-measure-grid label,
+.cillas-size-guide .cillas-piece-select {
+  display:block; color:#111; font-size:13px; font-weight:600;
+}
+.cillas-size-guide .cillas-piece-select { margin-top:16px; }
+.cillas-size-guide .cillas-measure-grid input,
+.cillas-size-guide .cillas-piece-select select {
+  width:100%; min-height:46px; padding:12px; background:#fff; color:#111;
+  border:1px solid #777; border-radius:0; margin-top:6px;
+}
+.cillas-size-guide input:focus-visible,
+.cillas-size-guide select:focus-visible,
+.cillas-size-guide button:focus-visible {
+  outline:2px solid #111; outline-offset:3px;
+}
+.cillas-size-guide .cillas-size-submit {
+  display:block; width:100%; margin-top:24px; min-height:48px;
+  background:#111; color:#fff; border:1px solid #111;
+}
+.cillas-size-guide .cillas-size-submit:hover { background:#333; }
+.cillas-size-guide .cillas-size-result {
+  background:#fff; color:#111; border:1px solid #111; padding:16px;
+}
+.cillas-size-guide .cillas-size-guide-close {
+  position:absolute; top:10px; right:10px; float:none; margin:0;
+  background:#fff; color:#111; border:1px solid #777; border-radius:0;
+}
+.cillas-size-guide .cillas-size-guide-visual {
+  display:flex; flex-direction:column; align-items:flex-start;
+  padding:clamp(24px,5vw,44px); background:#111; color:#fff;
+}
+.cillas-size-guide .cillas-size-guide-visual .measure-figure {
+  display:block; align-self:center; width:min(210px,80%); height:290px;
+  margin:0 0 18px; background:none; border:0;
+}
+.cillas-size-guide .measure-figure svg { width:100%; height:100%; }
+.cillas-size-guide .measure-figure svg g[fill="#9b9386"] { fill:#888; stroke:#fff; }
+.cillas-size-guide .measure-figure svg g[fill="#242424"] { fill:#fff; }
+.cillas-size-guide .cillas-size-guide-visual p {
+  max-width:none; color:#fff; font-size:13px; margin:4px 0;
+}
+.cillas-detail-price-row, .cillas-option-heading {
+  flex-direction:column; align-items:flex-start !important; gap:6px;
+}
+</style>
+<style>
+.product-quickview {
+  align-items:center; justify-content:center; padding:clamp(12px,3vw,36px);
+  background:rgba(0,0,0,.88);
+}
+.product-quickview .quickview-panel {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,.85fr);
+  width:min(1120px,100%); height:auto; max-height:92vh; max-height:92dvh;
+  overflow:auto; background:#111; border:1px solid #343434;
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+}
+.product-quickview .quickview-image-wrap {
+  position:sticky; top:0; height:min(78vh,760px); min-height:360px;
+  padding:clamp(18px,3vw,42px); background:#191919 !important;
+}
+.product-quickview .quickview-image {
+  width:100%; height:100%; max-height:100%; object-fit:contain;
+  background:transparent !important;
+}
+.quickview-image[hidden], .cillas-image-placeholder[hidden] { display:none !important; }
+.cillas-image-placeholder {
+  text-align:center; color:#ddd; padding:24px; border:1px solid #555;
+}
+.cillas-image-placeholder span { font:600 12px 'Outfit',sans-serif; letter-spacing:2px; }
+.cillas-image-placeholder p { margin:10px 0 0; font:400 13px 'Manrope',sans-serif; color:#aaa; }
+.product-quickview .quickview-details {
+  display:block; min-height:0; padding:clamp(24px,4vw,52px);
+}
+.product-quickview .cillas-detail-product { max-width:none; }
+.product-quickview .cillas-detail-kicker { margin-bottom:14px; }
+.product-quickview .cillas-detail-product h1 {
+  font-size:clamp(27px,3vw,42px); line-height:1.12;
+  margin:0 0 12px; overflow-wrap:anywhere;
+}
+.product-quickview .cillas-detail-price-row {
+  align-items:flex-start !important; gap:10px; margin:0 0 14px; padding-bottom:18px;
+}
+.product-quickview .cillas-detail-option { padding:18px 0; }
+.product-quickview .cillas-option-heading { margin-bottom:12px; }
+.product-quickview .cillas-size-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(48px,1fr)); gap:8px;
+}
+.product-quickview .cillas-size-option { min-width:0; height:44px; padding:0 6px; }
+.product-quickview .cillas-colour-grid { gap:10px; padding:2px 0; }
+.product-quickview .cillas-colour-option { width:34px; height:34px; }
+.product-quickview .cillas-detail-add { min-height:48px; margin-top:8px; padding:12px 16px; }
+.product-quickview .quickview-close {
+  position:fixed; top:clamp(18px,4vw,48px);
+  right:max(20px,calc((100vw - 1120px)/2 + 12px));
+  width:38px; height:38px; background:#171717; color:#fff;
+}
+.product-quickview button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media(max-width:760px) {
+  .product-quickview { padding:8px; }
+  .product-quickview .quickview-panel { display:flex; flex-direction:column; max-height:96vh; max-height:96dvh; }
+  .product-quickview .quickview-image-wrap { position:relative; height:36vh; min-height:180px; padding:20px; }
+  .product-quickview .quickview-details { padding:22px 18px 30px; }
+  .product-quickview .quickview-close { top:14px; right:14px; }
+}
+</style></body>
 </html>
 
 
