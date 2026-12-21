@@ -1712,6 +1712,42 @@ section h2:not(.section-title) { font-size: clamp(23px, 2.3vw, 28px); }
 @media (max-width:600px) { #categories .category { background:#000 !important; color:#fff !important; } }
 </style>
 
+
+<style id="cillas-private-editor-and-black-image-frames">
+/* Keep the public storefront free of admin/editor controls. */
+/* Product images sit on the same black surface as the Cillas website. */
+.product-card,
+#productSlider .product-card,
+.shoe-products .product-card,
+.set-products .product-card {
+  background:#050505 !important;
+  border-color:#292929 !important;
+}
+.product-card > img,
+.shoe-products .product-card > img,
+.set-products .product-card > img {
+  background:#050505 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+.set-gallery {
+  background:#050505 !important;
+}
+.set-gallery img {
+  background:#050505 !important;
+  padding:0 !important;
+  border:0 !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+.quickview-image-wrap { background:#050505 !important; }
+.quickview-image { background:#050505 !important; }
+.product-card .product-info { background:#050505 !important; }
+</style>
+
 </head>
 <body>
 <!-- HEADER -->
@@ -1748,7 +1784,7 @@ section h2:not(.section-title) { font-size: clamp(23px, 2.3vw, 28px); }
     <label class="visually-hidden" for="searchInput">Search products</label>
     <input id="searchInput" placeholder="Search products..." type="search" onkeydown="if(event.key==='Enter'){searchProducts();toggleCillasSearch(false)}">
   </div>
-  <div style="padding:8px 16px;text-align:right"><a href="product-editor.html" style="display:inline-block;padding:10px 14px;background:#fff;color:#111;border-radius:8px;font-weight:600;text-decoration:none">Product editor (preview)</a></div>
+  <!-- Product editor link intentionally removed from the public storefront. -->
 </header>
 <!-- HERO -->
 <section class="hero" id="home">
