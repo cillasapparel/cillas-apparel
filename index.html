@@ -1700,6 +1700,18 @@ section h2:not(.section-title) { font-size: clamp(23px, 2.3vw, 28px); }
 }
 </style>
 
+
+<style id="cillas-active-branding-options">
+/* CILLAS ACTIVE collection styling and clear black/white option states. */
+#categories .category { background-color:#050505 !important; color:#fff !important; border:1px solid #333 !important; transition:background-color .2s ease,border-color .2s ease,color .2s ease; }
+#categories .category h3, #categories .category * { color:#fff !important; }
+#categories .category:hover, #categories .category:focus, #categories .category:focus-visible, #categories .category:active, #categories .category.is-selected { background:#000 !important; color:#fff !important; border-color:#fff !important; outline:none; }
+.filters button { background:#fff !important; color:#111 !important; border:1px solid #222 !important; transition:background .2s ease,color .2s ease; }
+.filters button:hover, .filters button:focus-visible, .filters button:active, .filters button.active, .filters button[aria-pressed="true"] { background:#000 !important; color:#fff !important; border-color:#000 !important; }
+#categories .category:focus-visible, .filters button:focus-visible { outline:2px solid #777; outline-offset:3px; }
+@media (max-width:600px) { #categories .category { background:#000 !important; color:#fff !important; } }
+</style>
+
 </head>
 <body>
 <!-- HEADER -->
@@ -1746,12 +1758,12 @@ section h2:not(.section-title) { font-size: clamp(23px, 2.3vw, 28px); }
             Discover premium gym wear for men and women,
             comfortable lounge wear and essential gym accessories.
         </p>
-<a class="button" href="#products">SHOP COLLECTION</a>
+<a class="button" href="#products">Shop Cillas</a>
 </div>
 </section>
 <!-- CATEGORIES -->
 <section id="categories">
-<h2 class="section-title">Our Collections</h2>
+<h2 class="section-title">CILLAS ACTIVE</h2>
 <p class="section-description">
 Find your style. Feel confident. Move comfortably.
 </p>
@@ -3466,6 +3478,22 @@ window.filterProducts = function(category, button) {
   if (noResults) noResults.style.display = found ? 'none' : 'block';
   document.getElementById('productSlider')?.scrollTo({left:0,behavior:'smooth'});
 };
+</script>
+
+
+<script id="cillas-category-selection">
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('#categories .category').forEach(function (item) {
+    item.addEventListener('click', function () {
+      document.querySelectorAll('#categories .category').forEach(function (other) {
+        other.classList.remove('is-selected');
+        other.removeAttribute('aria-current');
+      });
+      item.classList.add('is-selected');
+      item.setAttribute('aria-current', 'true');
+    });
+  });
+});
 </script>
 
 </body>
