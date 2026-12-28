@@ -1,43 +1,37 @@
 (async function () {
-  const SUPABASE_URL = "https://vsktpzpahxnxjhfglktj.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_5J66PSmWrUC-dBxhyUS2AA_VlD7KTaT";
+  const URL = "https://vsktpzpahxnxjhfglktj.supabase.co";
+  const KEY = "sb_publishable_5J66PSmWrUC-dBxhyUS2AA_VlD7KTaT";
 
   try {
     const { createClient } = await import(
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
     );
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = createClient(URL, KEY);
 
-    const { data: products, error } = await supabase
+    const { data, error } = await db
       .from("products")
       .select("*")
-      .eq("is_published", true)
-      .order("created_at", { ascending: false });
+      .eq("is_published", true);
 
     if (error) throw error;
-    if (!products || !products.length) return;
 
-    const oldSection = document.getElementById("managed-products");
-    if (oldSection) oldSection.remove();
+    const slider = document.getElementById("productSlider");
+    if (!slider) return;
 
-    const section = document.createElement("section");
-    section.id = "managed-products";
-    section.innerHTML =
-      '<h2>New arrivals</h2><div class="product-slider"></div>';
+    data.forEach(p => {
+      if (slider.querySelector(`[data-managed-id="${p.id}"]`)) return;
 
-    const slider = section.querySelector(".product-slider");
-
-    products.forEach(p => {
       const card = document.createElement("div");
       card.className = "product-card";
-      card.dataset.category = p.category || "other";
-      card.dataset.name = p.name.toLowerCase();
+      card.dataset.managedId = p.id;
+      card.dataset.category = String(p.category || "other").toLowerCase();
+      card.dataset.name = String(p.name || "").toLowerCase();
 
       const img = document.createElement("img");
       img.src = p.image_url;
       img.alt = p.name;
-      card.append(img);
+      card.appendChild(img);
 
       const info = document.createElement("div");
       info.className = "product-info";
@@ -45,23 +39,21 @@
       const title = document.createElement("h3");
       title.textContent = p.name;
 
-      const description = document.createElement("p");
-      description.textContent = p.description || "";
-
       const price = document.createElement("div");
       price.className = "price";
+      price.dataset.price = p.price;
       price.textContent =
         "UGX " + Number(p.price).toLocaleString("en-UG");
 
-      info.append(title, description, price);
+      info.append(title, price);
 
       const colours = document.createElement("select");
       colours.className = "color-select";
       colours.add(new Option("Choose Colour", ""));
 
       (p.colours || []).forEach(c => {
-        const colour = typeof c === "string" ? c : c.name;
-        if (colour) colours.add(new Option(colour, colour));
+        const name = typeof c === "string" ? c : c.name;
+        if (name) colours.add(new Option(name, name));
       });
 
       const sizes = document.createElement("select");
@@ -77,16 +69,11 @@
       button.textContent = "ADD TO BAG";
 
       button.addEventListener("click", () => {
-        if (sizes.options.length > 1 && !sizes.value) {
-          alert("Please choose a size.");
-          return;
-        }
-
         addToBag(
           button,
           p.name,
-          p.price,
-          sizes.options.length > 1,
+          Number(p.price),
+          (p.sizes || []).length > 0,
           colours.value
         );
       });
@@ -99,12 +86,7 @@
       slider.append(card);
     });
 
-    const anchor = document.querySelector(".slider-container");
-
-    if (anchor) anchor.before(section);
-    else document.body.append(section);
-
   } catch (error) {
-    console.error("Cillas products error:", error);
+    console.error("Cillas Supabase error:", error);
   }
 })();
