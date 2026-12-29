@@ -1772,7 +1772,48 @@ h1, h2, h3, h4, h5, h6, .brand-name, .section-title {
 }
 .discount-label { font-size: 9px; padding: 3px 7px; }
 </style>
-</head>
+<style id="cillas-phone-layout">
+@media (max-width: 760px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  header { padding: 10px 4%; }
+  .header-top { grid-template-columns: minmax(0,1fr); gap: 10px; min-height: 0; }
+  .logo, .brand-name, .header-right { justify-self: center; text-align: center; }
+  .logo img { height: 72px; max-width: 180px; }
+  .brand-name { font-size: clamp(18px,5vw,24px); letter-spacing: 3px; white-space: normal; }
+  .header-right { width: 100%; flex-direction: column; gap: 10px; }
+  .search-box { width: min(100%, 360px); }
+  .header-actions { justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .nav-menu { gap: 10px 16px; padding-top: 10px; }
+  .top-options { gap: 10px 14px; }
+  .top-options select, #google_translate_element { max-width: min(48vw,180px); }
+  .hero { min-height: 440px; padding: 58px 6%; background-position: center; }
+  section { padding: 52px 5%; }
+  .categories { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .category { min-height: 175px; padding: 14px; }
+  .category h3 { font-size: clamp(14px,3.8vw,18px); overflow-wrap: anywhere; }
+  .section-title { font-size: clamp(25px,7vw,32px); }
+  .section-description { margin-bottom: 26px; }
+  .filters { gap: 8px; margin-bottom: 22px; }
+  .filters button { flex: 1 1 42%; min-width: 0; padding: 11px 8px; font-size: 13px; }
+  .slider-container { width: 100%; min-width: 0; }
+  .product-slider { gap: 12px; padding-left: 2px; padding-right: 2px; }
+  .product-card { flex-basis: min(78vw, 280px); }
+  .shoe-products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .shoe-products .product-card { min-width: 0; }
+  .slider-arrow { width: 34px; height: 38px; }
+  .modal { padding: 8px; }
+  .modal-content { width: 100%; max-width: 100%; max-height: 94vh; overflow-y: auto; }
+  .bottom-options { gap: 18px; padding: 20px 10px; }
+}
+@media (max-width: 430px) {
+  .hero { min-height: 390px; }
+  .categories { gap: 9px; }
+  .category { min-height: 145px; padding: 11px; }
+  .shoe-products { grid-template-columns: minmax(0,1fr); }
+  .filters button { flex-basis: 100%; }
+  .product-card { flex-basis: 84vw; }
+}
+</style></head>
 <body>
 <!-- HEADER -->
 <header class="cillas-header">
